@@ -1,0 +1,73 @@
+{
+  "decks": [
+    {
+      "id": "ki-grundlagen",
+      "name": "KI Grundlagen",
+      "farbe": "#E8A33D",
+      "beschreibung": "Die Basisbegriffe, ohne die kein KI-Gespräch auskommt.",
+      "karten": [
+        { "id": "kg-1", "frage": "Was ist ein Large Language Model (LLM)?", "antwort": "Ein KI-Modell, das auf großen Textmengen trainiert wurde und Sprache versteht sowie erzeugt." },
+        { "id": "kg-2", "frage": "Was ist ein Token?", "antwort": "Die kleinste Verarbeitungseinheit eines Sprachmodells. Wörter bestehen oft aus mehreren Tokens." },
+        { "id": "kg-3", "frage": "Was ist Halluzination bei KI?", "antwort": "Die KI erzeugt plausibel klingende, aber inhaltlich falsche Informationen." },
+        { "id": "kg-4", "frage": "Was ist ein Embedding?", "antwort": "Eine numerische Repräsentation von Inhalten, um Ähnlichkeiten mathematisch vergleichen zu können." },
+        { "id": "kg-5", "frage": "Warum sind Embeddings wichtig?", "antwort": "Sie ermöglichen semantische Suche und sind die Grundlage für RAG-Systeme." }
+      ]
+    },
+    {
+      "id": "rag",
+      "name": "RAG & Unternehmens-KI",
+      "farbe": "#4FD1C5",
+      "beschreibung": "Wie Unternehmen KI mit eigenem Wissen verbinden.",
+      "karten": [
+        { "id": "rag-1", "frage": "Wofür steht RAG?", "antwort": "Retrieval Augmented Generation." },
+        { "id": "rag-2", "frage": "Welches Problem löst RAG?", "antwort": "Aktuelles oder firmenspezifisches Wissen wird aus externen Quellen ergänzt, statt es dem Modell fest einzutrainieren." },
+        { "id": "rag-3", "frage": "Wann ist RAG besser als Fine-Tuning?", "antwort": "Wenn sich das zugrunde liegende Wissen häufig aktualisiert." },
+        { "id": "rag-4", "frage": "Nenne typische RAG-Datenquellen.", "antwort": "Handbücher, Produktdaten, Wikis, PDFs, Datenbanken." }
+      ]
+    },
+    {
+      "id": "agenten-mcp",
+      "name": "Agenten & MCP",
+      "farbe": "#7C93C7",
+      "beschreibung": "Wie KI-Modelle mit Werkzeugen und Datenquellen verbunden werden.",
+      "karten": [
+        { "id": "mcp-1", "frage": "Wofür steht MCP?", "antwort": "Model Context Protocol." },
+        { "id": "mcp-2", "frage": "Welches Problem löst MCP?", "antwort": "Es standardisiert die Verbindung von KI-Modellen mit Tools und Datenquellen." },
+        { "id": "mcp-3", "frage": "Nenne typische MCP-Server.", "antwort": "Datenbanken, CRM, Dateisysteme, Git, Kalender." },
+        { "id": "mcp-4", "frage": "Wann benötigt man einen Agenten?", "antwort": "Wenn Entscheidungen getroffen und mehrere Werkzeuge dafür genutzt werden müssen." },
+        { "id": "mcp-5", "frage": "Wann reicht ein einfacher Workflow statt eines Agenten?", "antwort": "Wenn die Schritte fest definiert sind und sich nicht dynamisch ändern." }
+      ]
+    },
+    {
+      "id": "apis",
+      "name": "APIs",
+      "farbe": "#C77C9E",
+      "beschreibung": "Die Sprache, in der Systeme miteinander reden.",
+      "karten": [
+        { "id": "api-1", "frage": "Was ist eine API?", "antwort": "Eine standardisierte Schnittstelle, über die Anwendungen miteinander kommunizieren." },
+        { "id": "api-2", "frage": "Wofür steht REST?", "antwort": "Representational State Transfer." },
+        { "id": "api-3", "frage": "Wofür wird GET verwendet?", "antwort": "Um Daten zu lesen." },
+        { "id": "api-4", "frage": "Wofür wird POST verwendet?", "antwort": "Um neue Daten anzulegen." },
+        { "id": "api-5", "frage": "Wofür wird PUT verwendet?", "antwort": "Um bestehende Daten zu ändern." },
+        { "id": "api-6", "frage": "Wofür wird DELETE verwendet?", "antwort": "Um Daten zu löschen." },
+        { "id": "api-7", "frage": "Was ist JSON?", "antwort": "Ein Standardformat für strukturierte Datenübertragung." }
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "farbe": "#6FCF97",
+      "beschreibung": "Die Grundlage jeder Datenanalyse – vom SELECT bis zur Window Function.",
+      "karten": [
+        { "id": "sql-1", "frage": "Was macht SELECT?", "antwort": "Wählt Spalten aus einer Tabelle aus." },
+        { "id": "sql-2", "frage": "Was macht WHERE?", "antwort": "Filtert Datensätze nach einer Bedingung." },
+        { "id": "sql-3", "frage": "Was macht ORDER BY?", "antwort": "Sortiert das Ergebnis auf- oder absteigend." },
+        { "id": "sql-4", "frage": "Unterschied INNER JOIN und LEFT JOIN?", "antwort": "INNER JOIN liefert nur Treffer in beiden Tabellen. LEFT JOIN liefert alle Datensätze der linken Tabelle, auch ohne Treffer." },
+        { "id": "sql-5", "frage": "Wofür wird GROUP BY verwendet?", "antwort": "Um Datensätze für Aggregationen zu gruppieren." },
+        { "id": "sql-6", "frage": "Was macht COUNT()?", "antwort": "Zählt die Anzahl der Datensätze." },
+        { "id": "sql-7", "frage": "Was ist eine CTE?", "antwort": "Eine temporäre, benannte Ergebnismenge innerhalb einer Abfrage (WITH ... AS)." },
+        { "id": "sql-8", "frage": "Was macht ROW_NUMBER()?", "antwort": "Nummeriert Zeilen fortlaufend innerhalb eines Ergebnisses, oft kombiniert mit PARTITION BY." }
+      ]
+    }
+  ]
+}

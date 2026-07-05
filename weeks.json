@@ -1,0 +1,1302 @@
+{
+  "weeks": [
+    {
+      "nummer": 1,
+      "monat": 1,
+      "titel": "Fundament: Wie Sprachmodelle wirklich funktionieren",
+      "beschreibung": "Der Einstieg in dein Solution-Architect-Bootcamp: Was ein LLM eigentlich tut, warum es manchmal falsch liegt – und die ersten Bausteine deines FamilyFlow-Datenmodells.",
+      "schwierigkeit": "Einsteiger",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Large Language Models",
+            "Tokens",
+            "Embeddings",
+            "Halluzination"
+          ],
+          "zusammenfassung": "Ein LLM sagt auf Basis von Wahrscheinlichkeiten das nächstplausible Token voraus. Aus diesem einfachen Prinzip entsteht alles, was aktuell in der KI-Welt passiert – inklusive der Schwächen wie Halluzination."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "SELECT – Grundlagen",
+          "aufgabe": "Schreibe fünf SELECT-Abfragen auf Papier oder in einem Online-SQL-Editor, die einzelne Spalten aus einer gedachten Trainings- oder Familientabelle auswählen."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Datenmodell: Entitäten identifizieren",
+          "aufgabe": "Liste alle Entitäten von FamilyFlow auf: Familie, Person, Termin, Aufgabe, Rezept, Einkauf, Puffer. Notiere zu jeder Entität drei bis fünf Eigenschaften."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Datenmodell: Athlet & Training",
+          "aufgabe": "Definiere die Kern-Entitäten für Coach Björn: Athlet, Training, Lauf. Notiere, welche Felder du für jede Entität heute schon in localStorage speicherst."
+        }
+      },
+      "podcast": {
+        "titel": "Wie funktionieren Sprachmodelle?",
+        "dauerMinuten": 12,
+        "kapitel": [
+          {
+            "titel": "Vom Text zum Token",
+            "zeit": "00:00"
+          },
+          {
+            "titel": "Warum Wahrscheinlichkeit reicht",
+            "zeit": "04:00"
+          },
+          {
+            "titel": "Embeddings: Bedeutung als Zahl",
+            "zeit": "07:30"
+          },
+          {
+            "titel": "Warum Modelle halluzinieren",
+            "zeit": "10:00"
+          }
+        ],
+        "skript": "Willkommen zu deiner ersten Lerneinheit. Heute geht es um die Grundlage von fast allem, was gerade in der IT-Welt passiert: Sprachmodelle, auf Englisch Large Language Models, kurz LLMs.\n\nStell dir ein LLM vor wie eine riesige Fertigungsstraße für Wörter. Am Eingang steht ein Text, der in kleine Bauteile zerlegt wird – sogenannte Tokens. Ein Token ist nicht immer ein ganzes Wort, oft ist es nur ein Wortstück. Das Modell hat aus Millionen Texten gelernt, welches Token mit welcher Wahrscheinlichkeit auf ein anderes folgt. Mehr steckt im Kern nicht dahinter: Es ist eine extrem gut kalibrierte Wahrscheinlichkeitsmaschine, kein Bewusstsein und kein Nachschlagewerk.\n\nDas erklärt auch, warum LLMs manchmal halluzinieren, also selbstbewusst falsche Informationen erzeugen. Das Modell sagt nicht 'ich weiß es nicht', sondern es liefert immer die statistisch plausibelste Fortsetzung – auch wenn die Fakten dahinter frei erfunden sind. Für dich als zukünftigen Solution Architect ist das die wichtigste Grundregel: Ein LLM ist ein Sprachwerkzeug, keine Datenbank.\n\nDamit ein LLM trotzdem mit Bedeutung statt nur mit Buchstaben arbeiten kann, nutzt es Embeddings. Ein Embedding ist eine numerische Repräsentation von Inhalt – ein Text, ein Bild oder ein Produkt wird in einen Vektor aus vielen Zahlen übersetzt. Ähnliche Inhalte liegen im Vektorraum nah beieinander. Das ist die Grundlage für semantische Suche und, wie du in ein paar Wochen lernen wirst, für RAG-Systeme.\n\nFür heute reicht dieses Bild: Tokens sind die Bauteile, Wahrscheinlichkeit ist der Fertigungsprozess, Embeddings sind das Maßsystem für Bedeutung, und Halluzination ist die Fehlertoleranz, die du als Architekt immer mit einplanen musst. Viel Spaß beim Spazierengehen – und bis zur nächsten Woche."
+      },
+      "ankiDeckIds": [
+        "ki-grundlagen",
+        "sql"
+      ],
+      "neueKarten": 7,
+      "quizId": "woche-01",
+      "reflexionsfrage": "Wo im camos-Produktkatalog könnten halluzinationsartige Fehler entstehen, wenn ein LLM automatisch Produktbeschreibungen generieren würde?",
+      "status": "offen"
+    },
+    {
+      "nummer": 2,
+      "monat": 1,
+      "titel": "Unternehmens-KI ist mehr als ein Chatfenster",
+      "beschreibung": "Warum KI im Unternehmenskontext andere Regeln hat als ChatGPT im Browser – und die ersten Verbindungen in deinem Datenmodell.",
+      "schwierigkeit": "Einsteiger",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Unternehmens-KI vs. öffentliche Chat-Tools",
+            "Datenschutz & On-Prem vs. Cloud",
+            "typische KI-Anwendungsfälle im Unternehmen"
+          ],
+          "zusammenfassung": "Öffentliche Chat-Tools sind ein guter Einstieg, aber im Unternehmen kommen Anforderungen an Datenschutz, Nachvollziehbarkeit und Integration in bestehende Systeme dazu."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "WHERE – Datensätze filtern",
+          "aufgabe": "Formuliere drei WHERE-Bedingungen, mit denen du z. B. nur Läufe über 10 km oder nur Aufgaben mit Status 'offen' herausfiltern würdest."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Datenmodell: Beziehungen zeichnen",
+          "aufgabe": "Zeichne ein einfaches ER-Diagramm (auf Papier reicht): Wie hängen Familie, Person, Termin, Aufgabe, Rezept und Einkauf zusammen?"
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Datenmodell erweitern",
+          "aufgabe": "Ergänze das Coach-Björn-Datenmodell um Krafttraining, Körpergewicht, Schlaf und Belastung. Wie hängen diese Entitäten mit Training zusammen?"
+        }
+      },
+      "podcast": {
+        "titel": "Warum Unternehmens-KI mehr ist als ChatGPT",
+        "dauerMinuten": 10,
+        "kapitel": [
+          {
+            "titel": "Der Unterschied liegt im Kontext",
+            "zeit": "00:00"
+          },
+          {
+            "titel": "Datenschutz als Architekturfrage",
+            "zeit": "03:30"
+          },
+          {
+            "titel": "Typische Unternehmens-Anwendungsfälle",
+            "zeit": "06:30"
+          }
+        ],
+        "skript": "Letzte Woche ging es um das Prinzip hinter Sprachmodellen. Heute geht es um den Unterschied, der in Unternehmen wirklich zählt: der Kontext.\n\nWenn du privat ChatGPT öffnest, ist das Modell blank – es kennt weder eure Produktdaten noch eure Prozesse. Im Unternehmen willst du aber genau das: eine KI, die euren Produktkatalog kennt, eure Konfigurationsregeln versteht und trotzdem keine sensiblen Daten nach außen gibt. Das ist der Kern von Unternehmens-KI, und es ist auch der Grund, warum 'wir nutzen doch schon ChatGPT' als Antwort auf Unternehmensbedarf fast immer zu kurz greift.\n\nDamit verbunden ist die Architekturfrage Cloud versus On-Prem beziehungsweise Private Cloud. Wo laufen die Modelle, wo liegen die Daten, wer hat Zugriff, wie lange werden Anfragen gespeichert? Das sind keine Detailfragen für die IT-Abteilung, sondern Entscheidungen, die ein Solution Architect von Anfang an mitdenkt.\n\nTypische Anwendungsfälle, die dir in CPQ- und PIM-nahen Unternehmen begegnen werden: automatisiertes Zusammenfassen von Support-Tickets, Vorschläge für Produktbeschreibungen basierend auf technischen Datenblättern, oder ein interner Assistent, der Kolleg:innen hilft, die richtige Konfiguration in einem komplexen Produktkatalog zu finden. Genau solche Use Cases wirst du in den nächsten Wochen technisch immer besser einordnen können."
+      },
+      "ankiDeckIds": [
+        "ki-grundlagen"
+      ],
+      "neueKarten": 0,
+      "quizId": "woche-02",
+      "reflexionsfrage": "Welche eurer täglichen CPQ-Aufgaben könnten von einer unternehmensinternen KI profitieren – und welche Daten dürften dabei niemals das Haus verlassen?",
+      "status": "offen"
+    },
+    {
+      "nummer": 3,
+      "monat": 1,
+      "titel": "RAG: Wenn KI dein eigenes Wissen nutzt",
+      "beschreibung": "Retrieval Augmented Generation macht aus einem generischen Sprachmodell einen Assistenten, der eure Dokumente kennt.",
+      "schwierigkeit": "Fortgeschritten",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "RAG (Retrieval Augmented Generation)",
+            "RAG vs. Fine-Tuning",
+            "typische RAG-Datenquellen"
+          ],
+          "zusammenfassung": "RAG ergänzt ein Sprachmodell zur Laufzeit mit passenden Ausschnitten aus echten Dokumenten, statt das Modell selbst zu verändern. Das macht es ideal für Wissen, das sich häufig ändert."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "ORDER BY & Wiederholung",
+          "aufgabe": "Kombiniere SELECT, WHERE und ORDER BY zu einer vollständigen Abfrage, z. B. 'zeige alle Läufe über 10 km, sortiert nach Datum absteigend'."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Datenmodell in Trello übersetzen",
+          "aufgabe": "Übertrage dein FamilyFlow-Datenmodell gedanklich in die bestehende Trello-Board-Struktur: Welche Entität wird zur Liste, welche zur Karte, welche zum Label?"
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Datenmodell mit localStorage abgleichen",
+          "aufgabe": "Vergleiche dein Coach-Björn-Datenmodell mit den echten date_entry_runDate_*-Einträgen im localStorage. Wo weicht die Praxis vom Papier ab?"
+        }
+      },
+      "podcast": {
+        "titel": "RAG verständlich erklärt",
+        "dauerMinuten": 11,
+        "kapitel": [
+          {
+            "titel": "Das Problem: Wissen ändert sich ständig",
+            "zeit": "00:00"
+          },
+          {
+            "titel": "Wie RAG in drei Schritten funktioniert",
+            "zeit": "03:00"
+          },
+          {
+            "titel": "RAG oder Fine-Tuning?",
+            "zeit": "07:00"
+          },
+          {
+            "titel": "Woher die Dokumente kommen",
+            "zeit": "09:00"
+          }
+        ],
+        "skript": "Du kennst jetzt Embeddings und weißt, dass LLMs halluzinieren können. RAG, kurz für Retrieval Augmented Generation, löst genau dieses Problem für unternehmensspezifisches Wissen.\n\nDie Grundidee: Statt dem Modell alles Wissen fest einzutrainieren, sucht das System bei jeder Anfrage zuerst die passenden Textausschnitte aus euren echten Dokumenten heraus – Handbücher, Produktdaten, Wikis, PDFs oder Datenbanken – und gibt sie dem Modell als Kontext mit. Das Modell formuliert dann die Antwort auf Basis dieser konkreten Ausschnitte, nicht aus seinem trainierten Allgemeinwissen.\n\nTechnisch läuft das in drei Schritten: Erstens werden eure Dokumente in Embeddings umgewandelt und in einer Vektordatenbank abgelegt. Zweitens wird bei einer Anfrage das Embedding der Frage berechnet und die ähnlichsten Dokumentenausschnitte werden herausgesucht. Drittens bekommt das Sprachmodell diese Ausschnitte zusammen mit der Frage übergeben und formuliert die Antwort.\n\nDas beantwortet auch die Frage, wann RAG besser ist als Fine-Tuning: Immer dann, wenn sich das Wissen häufig ändert. Ein Produktkatalog, der wöchentlich aktualisiert wird, gehört in ein RAG-System. Ein grundsätzliches Sprachverhalten oder ein bestimmter Tonfall gehört eher ins Fine-Tuning. Für die meisten CPQ- und PIM-nahen Anwendungsfälle, die dir begegnen werden, ist RAG die pragmatischere und günstigere Lösung."
+      },
+      "ankiDeckIds": [
+        "rag"
+      ],
+      "neueKarten": 4,
+      "quizId": "woche-03",
+      "reflexionsfrage": "Wenn ihr ein RAG-System für den camos-Produktkatalog bauen würdet: Welche Dokumente – PIM-Daten, Konfigurationsregeln, Handbücher – müssten als Wissensquelle eingebunden werden?",
+      "status": "offen"
+    },
+    {
+      "nummer": 4,
+      "monat": 1,
+      "titel": "MCP und Agenten: Wenn KI selbst handelt",
+      "beschreibung": "Model Context Protocol verbindet Modelle standardisiert mit Werkzeugen. Und: Wann aus einem Chatbot ein Agent wird.",
+      "schwierigkeit": "Fortgeschritten",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Model Context Protocol (MCP)",
+            "Agenten vs. Workflows",
+            "typische MCP-Server"
+          ],
+          "zusammenfassung": "MCP standardisiert, wie ein Modell auf externe Werkzeuge und Datenquellen zugreift. Ein Agent nutzt solche Werkzeuge eigenständig, um mehrschrittige Aufgaben zu lösen."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "Monatsrückblick: SELECT, WHERE, ORDER BY",
+          "aufgabe": "Schreibe eine eigene, vollständige Abfrage auf Basis der Coach-Björn-Daten, die alle drei Konzepte aus Monat 1 kombiniert."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Datenmodell dokumentieren",
+          "aufgabe": "Fasse dein FamilyFlow-Datenmodell aus den letzten drei Wochen in einem sauberen Diagramm oder einer Tabelle zusammen und gleiche es mit dem echten app.js ab."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Datenmodell dokumentieren",
+          "aufgabe": "Fasse dein Coach-Björn-Datenmodell in einem Diagramm zusammen. Wo gibt es noch Lücken zwischen Papier und echtem Code?"
+        }
+      },
+      "podcast": {
+        "titel": "MCP für Nicht-Programmierer",
+        "dauerMinuten": 10,
+        "kapitel": [
+          {
+            "titel": "Das Grundproblem: jedes Tool spricht anders",
+            "zeit": "00:00"
+          },
+          {
+            "titel": "MCP als gemeinsame Steckerleiste",
+            "zeit": "03:00"
+          },
+          {
+            "titel": "Agent oder Workflow?",
+            "zeit": "06:30"
+          }
+        ],
+        "skript": "Diese Woche schließt den ersten Monat ab, und wir klären zwei Begriffe, die gerade überall auftauchen: MCP und Agenten.\n\nStell dir vor, jedes Werkzeug – eine Datenbank, ein Kalender, ein CRM, ein Dateisystem – hätte seinen eigenen, völlig unterschiedlichen Stecker. Jedes Mal, wenn eine KI-Anwendung ein neues Werkzeug nutzen soll, müsste jemand einen neuen Adapter bauen. Genau dieses Problem löst das Model Context Protocol, kurz MCP: eine standardisierte Steckerleiste zwischen KI-Modellen und Werkzeugen. Ein MCP-Server kann eine Datenbank, ein Git-Repository, einen Kalender oder ein CRM anbinden – und jedes Modell, das MCP spricht, kann ihn nutzen, ohne einen eigenen Adapter zu brauchen.\n\nDamit sind wir direkt bei der zweiten Frage: Wann wird aus einer KI ein Agent? Ein Agent trifft eigenständig Entscheidungen und nutzt dafür mehrere Werkzeuge in wechselnder Reihenfolge, je nachdem, was die Situation erfordert. Ein Workflow dagegen ist ein fest definierter Ablauf – Schritt eins, dann Schritt zwei, dann Schritt drei, immer gleich. Für viele Unternehmensprozesse reicht ein Workflow völlig aus und ist sogar vorzuziehen, weil er vorhersehbar und leicht zu prüfen ist. Ein Agent lohnt sich dort, wo die Anzahl möglicher Situationen zu groß ist, um sie alle im Voraus als Workflow abzubilden.\n\nFür deine beiden Projekte heißt das: FamilyFlow braucht heute noch keinen Agenten, aber das Konzept 'Plane die kommende Woche' aus Monat 5 wird genau darauf aufbauen."
+      },
+      "ankiDeckIds": [
+        "agenten-mcp"
+      ],
+      "neueKarten": 5,
+      "quizId": "woche-04",
+      "reflexionsfrage": "An welcher Stelle in eurem CPQ-Prozess trefft ihr heute schon 'automatisierte Entscheidungen' nach festen Regeln – und wo bräuchte es eigentlich einen Agenten mit echtem Entscheidungsspielraum?",
+      "status": "offen"
+    },
+    {
+      "nummer": 5,
+      "monat": 2,
+      "titel": "Architektur: Woher kommen FamilyFlows Daten?",
+      "beschreibung": "Bevor du weitere Features baust, verstehst du genau, wie Google Calendar, Google Tasks und Trello heute schon zusammenspielen.",
+      "schwierigkeit": "Fortgeschritten",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Agenten vs. Workflows (Vertiefung)",
+            "Tool-Use",
+            "Entscheidungsspielräume von KI-Systemen"
+          ],
+          "zusammenfassung": "Ein Agent ist so gut wie die Werkzeuge, die er nutzen darf, und die Klarheit, mit der er weiß, wann er sie einsetzen soll."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "JOIN – Grundlagen",
+          "aufgabe": "Übe den Unterschied zwischen INNER JOIN und LEFT JOIN an einem Beispiel mit zwei gedachten Tabellen: Training und Athlet."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Architektur: Google Calendar & Tasks",
+          "aufgabe": "Analysiere, welche Scopes und API-Aufrufe FamilyFlow für Google Calendar und Google Tasks nutzt. Skizziere den Datenfluss vom OAuth-Login bis zur Anzeige im Dashboard."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "DB-Denken: welche Tabellen bräuchte es?",
+          "aufgabe": "Wenn Coach Björn eine echte Datenbank hätte statt localStorage: Welche Tabellen bräuchtest du mindestens?"
+        }
+      },
+      "podcast": {
+        "titel": "Agenten versus Workflows",
+        "dauerMinuten": 9,
+        "kapitel": [
+          {
+            "titel": "Wiederholung: die Kernunterscheidung",
+            "zeit": "00:00"
+          },
+          {
+            "titel": "Warum die meisten Anwendungsfälle Workflows sind",
+            "zeit": "03:00"
+          },
+          {
+            "titel": "Wo Agenten wirklich Mehrwert bringen",
+            "zeit": "06:00"
+          }
+        ],
+        "skript": "Kurzfassung dieser Woche: Wir vertiefen Agenten versus Workflows, diesmal mit Fokus auf Tool-Use – also die Frage, welche konkreten Werkzeuge ein Agent zur Verfügung haben müsste, und wie klar seine Entscheidungsregeln formuliert sein müssen, damit er zuverlässig bleibt. Nutze den Praxisteil, um genau das an FamilyFlows bestehender Google- und Trello-Integration durchzudenken."
+      },
+      "ankiDeckIds": [
+        "agenten-mcp"
+      ],
+      "neueKarten": 0,
+      "quizId": "woche-05",
+      "reflexionsfrage": "Ist ein typischer CPQ-Konfigurationsprozess eher ein fester Workflow – oder bräuchte er an manchen Stellen einen echten Agenten mit Entscheidungsspielraum?",
+      "status": "offen"
+    },
+    {
+      "nummer": 6,
+      "monat": 2,
+      "titel": "APIs für Teamleiter: die Sprache der Systeme",
+      "beschreibung": "REST, GET, POST & Co. – das Vokabular, mit dem CPQ, ERP und PIM heute schon miteinander reden.",
+      "schwierigkeit": "Einsteiger",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "APIs",
+            "REST",
+            "HTTP-Methoden (GET, POST, PUT, DELETE)",
+            "JSON"
+          ],
+          "zusammenfassung": "Eine API ist eine standardisierte Schnittstelle zwischen Systemen. REST-APIs nutzen einfache HTTP-Methoden, um Daten zu lesen, anzulegen, zu ändern oder zu löschen – meist im JSON-Format."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "GROUP BY – Aggregation",
+          "aufgabe": "Formuliere eine Abfrage, die die Anzahl der Läufe pro Woche zählt (GROUP BY Woche, COUNT)."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Trello-Integration analysieren",
+          "aufgabe": "Analysiere, welche Trello-API-Aufrufe FamilyFlow nutzt, um Board, Listen und Karten zu lesen. Wo genau steckt das API Key/Token im Code?"
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Beispieltabellen entwerfen",
+          "aufgabe": "Entwirf für die Coach-Björn-Tabellen aus Woche 5 konkrete Spalten mit Datentypen und Primary Keys."
+        }
+      },
+      "podcast": {
+        "titel": "APIs für Teamleiter",
+        "dauerMinuten": 11,
+        "kapitel": [
+          {
+            "titel": "Warum Systeme eine gemeinsame Sprache brauchen",
+            "zeit": "00:00"
+          },
+          {
+            "titel": "REST in einfachen Worten",
+            "zeit": "03:00"
+          },
+          {
+            "titel": "GET, POST, PUT, DELETE",
+            "zeit": "06:00"
+          },
+          {
+            "titel": "JSON als gemeinsames Format",
+            "zeit": "09:00"
+          }
+        ],
+        "skript": "Als Teamleiter musst du keine API programmieren, aber du solltest verstehen, wovon deine Entwickler:innen reden. Eine API, Application Programming Interface, ist nichts anderes als eine standardisierte Schnittstelle zwischen zwei Anwendungen – vergleichbar mit einer genormten Steckverbindung zwischen zwei Baugruppen.\n\nDer heute gebräuchlichste Stil ist REST, Representational State Transfer. REST-APIs nutzen die vier zentralen HTTP-Methoden: GET zum Lesen von Daten, POST zum Anlegen neuer Daten, PUT zum Ändern bestehender Daten und DELETE zum Löschen. Wenn FamilyFlow eure Google-Kalendertermine abruft, passiert im Hintergrund nichts anderes als ein GET-Aufruf an die Google-API.\n\nDie Daten selbst werden dabei fast immer im JSON-Format übertragen – einer einfachen, für Menschen lesbaren Struktur aus Schlüsseln und Werten. Genau dieses Format nutzt auch dein FamilyFlow-Datenmodell und die geplante Lernplattform, die du gerade baust: Jede Lernwoche ist letztlich nichts anderes als ein JSON-Objekt mit klaren Feldern.\n\nFür deinen Alltag als Solution Architect ist das wichtigste Mitnehmen: Wenn CPQ, ERP und PIM sauber über APIs verbunden sind, könnt ihr Systeme austauschen, ohne alles neu zu bauen. Wenn stattdessen manuell exportiert und importiert wird, entstehen genau die Brüche, die später die meiste Zeit kosten."
+      },
+      "ankiDeckIds": [
+        "apis"
+      ],
+      "neueKarten": 7,
+      "quizId": "woche-06",
+      "reflexionsfrage": "Welche Systeme sprechen in eurem Unternehmen schon über APIs miteinander – CPQ, ERP, PIM – und wo gibt es noch manuelle Exporte oder Medienbrüche?",
+      "status": "offen"
+    },
+    {
+      "nummer": 7,
+      "monat": 2,
+      "titel": "SQL für Architekten: JOIN und GROUP BY kombiniert",
+      "beschreibung": "Die zwei mächtigsten Werkzeuge aus Monat 2 zusammen anwenden – und dein Coach-Björn-Datenmodell wird SQL-fähig.",
+      "schwierigkeit": "Fortgeschritten",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "SQL im Architekturkontext",
+            "Datenbanken vs. APIs",
+            "wann welches Werkzeug zum Einsatz kommt"
+          ],
+          "zusammenfassung": "Ein Solution Architect muss nicht jede SQL-Abfrage selbst schreiben, aber genau einschätzen können, wann eine Datenbankabfrage und wann eine API der richtige Weg ist."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "JOIN + GROUP BY kombiniert",
+          "aufgabe": "Schreibe eine Abfrage, die pro Athlet die durchschnittliche Pace über alle Läufe berechnet (JOIN Athlet–Training, GROUP BY Athlet, AVG)."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Architektur-Diagramm zeichnen",
+          "aufgabe": "Zeichne ein Diagramm: Welche Datenquelle (Google Calendar, Google Tasks, Trello) liefert welche Daten an welches FamilyFlow-Modul?"
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Erste SQL-Query entwerfen",
+          "aufgabe": "Schreibe auf Papier eine erste SQL-Abfrage, die zu deinem in Woche 6 entworfenen Coach-Björn-Datenmodell passen würde."
+        }
+      },
+      "podcast": {
+        "titel": "SQL für Architekten",
+        "dauerMinuten": 10,
+        "kapitel": [
+          {
+            "titel": "Warum Architekten SQL lesen können müssen",
+            "zeit": "00:00"
+          },
+          {
+            "titel": "JOIN und GROUP BY im Zusammenspiel",
+            "zeit": "03:30"
+          },
+          {
+            "titel": "Datenbank oder API – wer entscheidet das?",
+            "zeit": "07:00"
+          }
+        ],
+        "skript": "Du musst als Solution Architect nicht der beste SQL-Schreiber im Raum sein, aber du musst lesen und einschätzen können, was eine Abfrage tut – sonst kannst du weder Anforderungen sauber formulieren noch Entwickler:innen wirklich verstehen.\n\nJOIN und GROUP BY sind dabei das mächtigste Duo. JOIN verbindet Tabellen über einen gemeinsamen Schlüssel, zum Beispiel Athlet und Training über die Athleten-ID. GROUP BY fasst danach Zeilen zu Gruppen zusammen, damit du Kennzahlen wie Durchschnitt, Summe oder Anzahl pro Gruppe berechnen kannst. Kombiniert beantworten sie Fragen wie 'Wie ist die durchschnittliche Pace pro Athlet über alle Läufe?' – eine typische Analystenfrage, die ohne dieses Duo kaum sauber zu lösen ist.\n\nDie zweite große Architekturfrage diese Woche: Wann greift man auf eine Datenbank zu, wann auf eine API? Grob gilt: Eine API ist der kontrollierte, dokumentierte Weg, wie ein System Daten nach außen gibt – mit Rechten, Versionierung und Stabilität. Ein direkter Datenbankzugriff ist schneller und flexibler, aber auch enger an die interne Struktur eines Systems gekoppelt und bricht leichter bei internen Änderungen. Ein guter Architekt entscheidet das bewusst, nicht aus Gewohnheit."
+      },
+      "ankiDeckIds": [
+        "sql"
+      ],
+      "neueKarten": 5,
+      "quizId": "woche-07",
+      "reflexionsfrage": "Wie würde eine SQL-Abfrage aussehen, die dir als Teamleiter zeigt, welche Konfigurationen im PIM am häufigsten zu Fehlern oder Rückfragen führen?",
+      "status": "offen"
+    },
+    {
+      "nummer": 8,
+      "monat": 2,
+      "titel": "Monatsabschluss: Datenmodelle in PIM und CPQ",
+      "beschreibung": "Der Brückenschlag: Wie dein selbst entworfenes FamilyFlow- und Coach-Björn-Datenmodell mit echten PIM/CPQ-Strukturen zusammenhängt.",
+      "schwierigkeit": "Fortgeschritten",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Datenmodelle in PIM- und CPQ-Systemen",
+            "Stammdaten vs. Bewegungsdaten",
+            "Produktkonfiguration"
+          ],
+          "zusammenfassung": "PIM-Systeme verwalten Stammdaten wie Produkte und Attribute, CPQ-Systeme verwalten daraus abgeleitete Konfigurationen und Angebote. Die Trennung von Stammdaten und Bewegungsdaten ist ein Muster, das du in fast jedem Datenmodell wiederfindest."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "Wiederholung Monat 2 & eigene Query",
+          "aufgabe": "Schreibe eine eigene Query für das FamilyFlow-Datenmodell, die JOIN und GROUP BY kombiniert, z. B. 'Anzahl offener Aufgaben pro Familienmitglied'."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Schwachstellen dokumentieren",
+          "aufgabe": "Dokumentiere zwei bis drei Schwachstellen der aktuellen FamilyFlow-Architektur (z. B. Service-Worker-Caching, Script-Ladereihenfolge) und einen Verbesserungsvorschlag."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Datenmodell finalisieren",
+          "aufgabe": "Fasse Woche 5–7 zusammen und finalisiere dein Coach-Björn-Datenmodell als Diagramm oder Tabelle."
+        }
+      },
+      "podcast": {
+        "titel": "Datenmodelle in PIM und CPQ",
+        "dauerMinuten": 10,
+        "kapitel": [
+          {
+            "titel": "Stammdaten vs. Bewegungsdaten",
+            "zeit": "00:00"
+          },
+          {
+            "titel": "Wie ein PIM Produkte modelliert",
+            "zeit": "03:30"
+          },
+          {
+            "titel": "Von Stammdaten zur CPQ-Konfiguration",
+            "zeit": "07:00"
+          }
+        ],
+        "skript": "Zum Abschluss von Monat 2 verbinden wir alles mit deinem beruflichen Alltag. Ein PIM-System, Product Information Management, verwaltet in erster Linie Stammdaten: Produkte, Varianten, Attribute, Merkmale. Das ändert sich vergleichsweise selten und muss vor allem konsistent und vollständig sein.\n\nEin CPQ-System, Configure Price Quote, baut auf diesen Stammdaten auf, aber arbeitet mit Bewegungsdaten: eine konkrete Konfiguration, ein konkretes Angebot, ein konkreter Preis zu einem bestimmten Zeitpunkt für einen bestimmten Kunden. Diese Trennung zwischen stabilen Stammdaten und sich häufig ändernden Bewegungsdaten ist eines der universellsten Muster der Datenmodellierung – du findest es in FamilyFlow genauso wieder, wo 'Rezept' Stammdaten sind und 'Wochenvorschlag' Bewegungsdaten. Und bei Coach Björn, wo 'Athlet' Stammdaten sind und jeder einzelne 'Lauf' Bewegungsdaten.\n\nWenn du dieses Muster einmal verinnerlicht hast, liest du jedes neue System – ob PIM, CPQ, CRM oder ERP – deutlich schneller, weil du sofort fragst: Was hier sind die stabilen Stammdaten, und was sind die sich laufend ändernden Bewegungsdaten?"
+      },
+      "ankiDeckIds": [
+        "sql",
+        "apis"
+      ],
+      "neueKarten": 0,
+      "quizId": "woche-08",
+      "reflexionsfrage": "Wie ist das Datenmodell in eurem PIM-System aufgebaut, und wo überschneidet es sich mit dem, was du gerade bei FamilyFlow und Coach Björn selbst entworfen hast?",
+      "status": "offen"
+    },
+    {
+      "nummer": 9,
+      "monat": 3,
+      "titel": "Prompting wie ein Profi",
+      "beschreibung": "Bessere Prompts, bessere Antworten – die Grundtechniken für den Alltag mit KI-Tools.",
+      "schwierigkeit": "Einsteiger",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Prompt Engineering Grundlagen",
+            "Kontext, Rolle, Format"
+          ],
+          "zusammenfassung": "Ein guter Prompt gibt Kontext, eine klare Rolle und ein gewünschtes Format vor – das reduziert Rückfragen und Halluzinationen spürbar."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "CASE – bedingte Logik",
+          "aufgabe": "Formuliere eine Abfrage mit CASE WHEN, die Läufe nach Distanz in 'kurz', 'mittel', 'lang' einteilt."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "KI-Idee sammeln",
+          "aufgabe": "Sammle drei mögliche KI-Anwendungsfälle für FamilyFlow, z. B. eine Vorhersage der freien Pufferzeit nächste Woche."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Trainingskonsistenz definieren",
+          "aufgabe": "Definiere, wie sich 'Trainingskonsistenz' als Kennzahl aus deinen bestehenden Lauf-Daten berechnen ließe."
+        }
+      },
+      "podcast": {
+        "titel": "Prompting wie ein Profi",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick: Warum Rolle, Kontext und Format den größten Unterschied in der Prompt-Qualität machen, und wie du das auf eigene KI-Anfragen im Alltag überträgst."
+      },
+      "ankiDeckIds": [
+        "ki-grundlagen"
+      ],
+      "neueKarten": 0,
+      "quizId": "woche-09",
+      "reflexionsfrage": "Wie würde ein guter Prompt aussehen, der aus PIM-Rohdaten eine verständliche Produktbeschreibung für den CPQ-Katalog erzeugt?",
+      "status": "offen"
+    },
+    {
+      "nummer": 10,
+      "monat": 3,
+      "titel": "Von Daten zu Kennzahlen: KPIs verstehen",
+      "beschreibung": "Wie aus rohen Trainingsdaten aussagekräftige Kennzahlen werden.",
+      "schwierigkeit": "Fortgeschritten",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "KPI-Definition",
+            "Formindex",
+            "Erholungsindex"
+          ],
+          "zusammenfassung": "Eine gute Kennzahl ist reproduzierbar, verständlich und handlungsleitend – das gilt für Trainings-KPIs genauso wie für Unternehmenskennzahlen."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "UNION – Ergebnisse zusammenführen",
+          "aufgabe": "Kombiniere zwei gedachte Abfragen (Läufe und Krafttraining) mit UNION zu einer gemeinsamen Aktivitätsliste."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Pufferentwicklung skizzieren",
+          "aufgabe": "Skizziere, welche Datenpunkte (Termine, Aufgaben) nötig wären, um die freie Pufferzeit der nächsten Woche vorherzusagen."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Formindex & Erholungsindex",
+          "aufgabe": "Entwirf eine erste Formel für einen Formindex und einen Erholungsindex auf Basis von Body Battery, Schlaf und Belastung."
+        }
+      },
+      "podcast": {
+        "titel": "Von Daten zu Kennzahlen: KPIs verstehen",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick: Was eine gute Kennzahl von einer beliebigen Zahl unterscheidet, und wie Formindex und Erholungsindex aus deinen Garmin-Daten entstehen könnten."
+      },
+      "ankiDeckIds": [],
+      "neueKarten": 0,
+      "quizId": "woche-10",
+      "reflexionsfrage": "Welche KPIs nutzt ihr heute schon im CPQ-Umfeld, um die Qualität von Konfigurationen oder Angeboten zu messen?",
+      "status": "offen"
+    },
+    {
+      "nummer": 11,
+      "monat": 3,
+      "titel": "CASE & UNION: SQL wird flexibel",
+      "beschreibung": "Zwei Werkzeuge, mit denen SQL-Abfragen richtig mächtig werden.",
+      "schwierigkeit": "Fortgeschritten",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "CASE WHEN",
+            "UNION vs. UNION ALL"
+          ],
+          "zusammenfassung": "CASE WHEN bringt bedingte Logik in eine Abfrage, UNION führt die Ergebnisse mehrerer Abfragen zu einer Liste zusammen."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "CASE & UNION kombiniert",
+          "aufgabe": "Schreibe eine Abfrage, die Läufe und Krafttrainings zu einer Liste zusammenführt und jeweils mit CASE eine Kategorie ergänzt."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Review Pufferentwicklung",
+          "aufgabe": "Reviewe deine Skizze aus Woche 10 und ergänze, welche Datenquelle (Kalender, Aufgaben) heute schon in FamilyFlow verfügbar ist."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "KPIs verfeinern",
+          "aufgabe": "Verfeinere Formindex und Erholungsindex aus Woche 10 anhand von zwei bis drei echten Trainingswochen."
+        }
+      },
+      "podcast": {
+        "titel": "CASE & UNION: SQL wird flexibel",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick: Wie CASE WHEN bedingte Logik in Abfragen bringt und UNION mehrere Ergebnismengen zusammenführt – mit Beispielen aus deinen eigenen Trainingsdaten."
+      },
+      "ankiDeckIds": [
+        "sql"
+      ],
+      "neueKarten": 0,
+      "quizId": "woche-11",
+      "reflexionsfrage": "Wo in eurem CPQ-Prozess gibt es bedingte Regeln (wenn Produkt X, dann Zubehör Y), die sich wie ein CASE WHEN modellieren lassen?",
+      "status": "offen"
+    },
+    {
+      "nummer": 12,
+      "monat": 3,
+      "titel": "Zwischenstand: Wie gut sind meine Vorhersagen wirklich?",
+      "beschreibung": "Grundlagen von Forecasting – und ein erster Blick zurück auf ein Quartal Lernen.",
+      "schwierigkeit": "Fortgeschritten",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Grundlagen von Forecasting",
+            "Genauigkeit vs. Overfitting"
+          ],
+          "zusammenfassung": "Eine Vorhersage ist nur so gut wie ihre Überprüfung an echten, neuen Daten – ein Prinzip, das für Pufferprognosen genauso gilt wie für jedes andere Modell."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "Monatsrückblick CASE/UNION",
+          "aufgabe": "Schreibe eine eigene Abfrage, die CASE und UNION kombiniert, auf Basis deiner echten Coach-Björn-Daten."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Quartalsreview FamilyFlow",
+          "aufgabe": "Fasse die KI-Ideen aus Monat 3 zusammen und priorisiere, welche zuerst umgesetzt werden sollte."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Quartalsreview Coach Björn",
+          "aufgabe": "Fasse die KPI-Entwicklung aus Monat 3 zusammen und dokumentiere Formindex und Erholungsindex final."
+        }
+      },
+      "podcast": {
+        "titel": "Zwischenstand nach einem Quartal",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick: Was gutes Forecasting von einer bloßen Schätzung unterscheidet, plus ein persönlicher Rückblick auf drei Monate Lernen."
+      },
+      "ankiDeckIds": [],
+      "neueKarten": 0,
+      "quizId": "woche-12",
+      "reflexionsfrage": "Wie würdet ihr im CPQ-Kontext überprüfen, ob eine automatisierte Vorhersage – z. B. Lieferzeit oder Preisschätzung – wirklich zuverlässig ist?",
+      "status": "offen"
+    },
+    {
+      "nummer": 13,
+      "monat": 4,
+      "titel": "RAG in der Praxis: dein eigenes Familienwissen",
+      "beschreibung": "Rezepte, Routinen und Einkaufslisten als Wissensbasis für ein echtes RAG-System.",
+      "schwierigkeit": "Fortgeschritten",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "RAG-Umsetzung",
+            "Chunking von Dokumenten",
+            "Vektor-Suche in der Praxis"
+          ],
+          "zusammenfassung": "Damit RAG funktioniert, müssen Dokumente sinnvoll in Abschnitte zerlegt (Chunking) und durchsuchbar gemacht werden."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "CTE – erste Schritte",
+          "aufgabe": "Schreibe eine einfache CTE (WITH ... AS), die zunächst die letzten 10 Läufe filtert und darauf aufbauend eine zweite Abfrage macht."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Familienwissen strukturieren",
+          "aufgabe": "Strukturiere Rezepte, Routinen und Einkaufslisten so, dass sie später als RAG-Wissensbasis für FamilyFlow dienen könnten."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "KI-Coach: erste Prompts",
+          "aufgabe": "Formuliere drei Beispiel-Prompts, mit denen ein KI-Coach aus Garmin-Daten eine Trainingsempfehlung ableiten könnte."
+        }
+      },
+      "podcast": {
+        "titel": "RAG in der Praxis: dein eigenes Familienwissen",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick: Wie Chunking und Vektor-Suche aus Rezepten, Routinen und Einkaufslisten eine durchsuchbare Wissensbasis für FamilyFlow machen."
+      },
+      "ankiDeckIds": [
+        "rag"
+      ],
+      "neueKarten": 0,
+      "quizId": "woche-13",
+      "reflexionsfrage": "Welche Dokumente aus eurem PIM- oder CPQ-Umfeld müssten in kleine, sinnvolle Abschnitte zerlegt werden, damit ein RAG-System sie zuverlässig nutzen kann?",
+      "status": "offen"
+    },
+    {
+      "nummer": 14,
+      "monat": 4,
+      "titel": "Der KI-Coach: Prompting, Analyse, Feedback",
+      "beschreibung": "Wie aus reinen Trainingsdaten ein Coach mit echtem Feedback wird.",
+      "schwierigkeit": "Fortgeschritten",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Prompting für Analyse-Aufgaben",
+            "strukturiertes Feedback",
+            "Ton & Rolle des Coaches"
+          ],
+          "zusammenfassung": "Ein guter KI-Coach-Prompt gibt der KI eine klare Rolle, die relevanten Daten und ein festes Antwortformat vor – ähnlich wie das Coach-Memory-System es heute schon versucht."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "CTE vertiefen",
+          "aufgabe": "Erweitere die CTE aus Woche 13 um eine zweite CTE, die daraus einen Durchschnittswert berechnet."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Prompting auf Familiendaten",
+          "aufgabe": "Formuliere einen Beispiel-Prompt, der aus Kalender- und Aufgabendaten eine Wochenzusammenfassung für die Familie erzeugt."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "KI-Coach-Feedback entwerfen",
+          "aufgabe": "Entwirf ein Antwortformat für den KI-Coach: Motivation, Wochenziel, Empfehlung, Learnings – analog zum bestehenden Coach-Memory-System."
+        }
+      },
+      "podcast": {
+        "titel": "Der KI-Coach: Prompting, Analyse, Feedback",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick: Wie ein klar strukturierter Prompt aus Rolle, Daten und Format den Unterschied zwischen einer generischen und einer wirklich hilfreichen Coach-Antwort macht."
+      },
+      "ankiDeckIds": [],
+      "neueKarten": 0,
+      "quizId": "woche-14",
+      "reflexionsfrage": "Wie müsste ein Prompt aussehen, der aus einer CPQ-Konfiguration automatisch eine verständliche Zusammenfassung für den Kunden erzeugt?",
+      "status": "offen"
+    },
+    {
+      "nummer": 15,
+      "monat": 4,
+      "titel": "CTEs: Abfragen lesbar strukturieren",
+      "beschreibung": "Mit WITH ... AS komplexe Abfragen in verständliche Schritte zerlegen.",
+      "schwierigkeit": "Fortgeschritten",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "CTE (Common Table Expression)",
+            "lesbare Abfragen strukturieren"
+          ],
+          "zusammenfassung": "Eine CTE macht eine komplexe Abfrage lesbar, indem sie sie in benannte Zwischenschritte zerlegt – ein Prinzip, das auch beim Strukturieren von Anforderungen hilft."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "CTE Praxis",
+          "aufgabe": "Schreibe eine CTE, die zunächst pro Woche die Gesamtkilometer berechnet, und darauf aufbauend den Wochen-Durchschnitt über das letzte Quartal."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Review Wissensbasis",
+          "aufgabe": "Reviewe die Struktur aus Woche 13 und ergänze fehlende Kategorien in der Familienwissensbasis."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Coach-Memory abgleichen",
+          "aufgabe": "Gleiche dein Entwurf aus Woche 14 mit dem echten YAML-basierten Coach-Memory-System ab."
+        }
+      },
+      "podcast": {
+        "titel": "CTEs: Abfragen lesbar strukturieren",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick: Wie WITH ... AS eine verschachtelte Abfrage in klare, benannte Schritte zerlegt – mit einem Beispiel aus den eigenen Wochenkilometern."
+      },
+      "ankiDeckIds": [
+        "sql"
+      ],
+      "neueKarten": 0,
+      "quizId": "woche-15",
+      "reflexionsfrage": "Welche komplexe CPQ- oder PIM-Abfrage in eurem Alltag würde von einer klaren Zerlegung in Zwischenschritte (wie bei einer CTE) profitieren?",
+      "status": "offen"
+    },
+    {
+      "nummer": 16,
+      "monat": 4,
+      "titel": "Zwischenstand: ein halbes Jahr Lernen",
+      "beschreibung": "Was zwei Drittel des Bootcamps bisher gebracht haben – und ein Ausblick auf Agenten.",
+      "schwierigkeit": "Fortgeschritten",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Rückblick RAG, KI-Coach, CTE",
+            "Ausblick auf Agenten"
+          ],
+          "zusammenfassung": "Nach vier Monaten stehen ein funktionierendes Datenmodell, erste RAG-Ideen und ein wachsendes SQL-Repertoire – die Basis für die Agenten-Monate 5 und 6."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "Monatsrückblick CTE",
+          "aufgabe": "Schreibe eine eigene CTE-Abfrage auf Basis deiner echten Coach-Björn-Daten, die dir bisher gefehlt hat."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Monatsrückblick FamilyFlow",
+          "aufgabe": "Dokumentiere den Stand der Familienwissensbasis und was für ein erstes RAG-Experiment noch fehlt."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Monatsrückblick Coach Björn",
+          "aufgabe": "Dokumentiere den Stand des KI-Coach-Feedback-Formats und was für einen ersten Prompt-Test noch fehlt."
+        }
+      },
+      "podcast": {
+        "titel": "Zwischenstand: ein halbes Jahr Lernen",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick und Rückblick auf vier Monate: von den Grundlagen der Sprachmodelle bis zu RAG, KI-Coach-Prompting und CTEs – und ein Ausblick auf die kommenden Agenten-Monate."
+      },
+      "ankiDeckIds": [],
+      "neueKarten": 0,
+      "quizId": "woche-16",
+      "reflexionsfrage": "Wenn du dein bisheriges Wissen in einem Satz für eine Kollegin oder einen Kollegen zusammenfassen müsstest: Was hat sich an deinem Blick auf CPQ und PIM am meisten verändert?",
+      "status": "offen"
+    },
+    {
+      "nummer": 17,
+      "monat": 5,
+      "titel": "Vom Chatbot zum Agenten",
+      "beschreibung": "Der nächste Schritt: Wenn ein System nicht nur antwortet, sondern selbstständig handelt.",
+      "schwierigkeit": "Fortgeschritten",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Agentenarchitektur",
+            "Tool-Auswahl",
+            "Entscheidungsschleifen"
+          ],
+          "zusammenfassung": "Ein Agent durchläuft typischerweise eine Schleife aus Wahrnehmen, Entscheiden und Handeln – und wählt dabei selbst, welches Werkzeug als Nächstes sinnvoll ist."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "Window Functions – Einstieg",
+          "aufgabe": "Lies dich in ROW_NUMBER() und PARTITION BY ein und formuliere in eigenen Worten, wofür du es bei Coach Björn nutzen würdest."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "FamilyFlow-Agent skizzieren",
+          "aufgabe": "Skizziere, welche Werkzeuge (Kalender, Aufgaben, Rezepte) ein 'Plane die kommende Woche'-Agent nutzen müsste und in welcher Reihenfolge."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Coach-Agent Grundidee",
+          "aufgabe": "Skizziere die Grundidee für einen Coach-Agenten: Input Garmin, Gewicht, Schlaf – Output ein konkreter Trainingsvorschlag."
+        }
+      },
+      "podcast": {
+        "titel": "Vom Chatbot zum Agenten",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick: Wie ein Agent Wahrnehmen, Entscheiden und Handeln in einer Schleife kombiniert, und was das für die geplanten FamilyFlow- und Coach-Björn-Agenten bedeutet."
+      },
+      "ankiDeckIds": [],
+      "neueKarten": 0,
+      "quizId": "woche-17",
+      "reflexionsfrage": "Wo in eurem CPQ-Prozess gäbe es genug wiederkehrende, aber variable Entscheidungen, damit sich ein echter Agent lohnen würde – statt eines festen Workflows?",
+      "status": "offen"
+    },
+    {
+      "nummer": 18,
+      "monat": 5,
+      "titel": "Dein persönlicher Coach-Agent entsteht",
+      "beschreibung": "Von der Skizze zur ersten konkreten Agentenlogik für Coach Björn.",
+      "schwierigkeit": "Experte",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Agenten-Input/Output-Design",
+            "Regelbasierte vs. modellbasierte Entscheidungen"
+          ],
+          "zusammenfassung": "Ein guter Agent braucht klar definierte Eingaben, klar definierte Ausgaben – und Regeln, wann er selbst entscheidet und wann er eskaliert."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "Window Functions vertiefen",
+          "aufgabe": "Schreibe eine Abfrage mit ROW_NUMBER() OVER (PARTITION BY Monat ORDER BY Pace), um den schnellsten Lauf pro Monat zu markieren."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "FamilyFlow-Agent verfeinern",
+          "aufgabe": "Verfeinere die Skizze aus Woche 17 um konkrete Regeln: Wann schlägt der Agent etwas vor, wann fragt er zuerst nach?"
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Coach-Agent Logik",
+          "aufgabe": "Definiere die ersten Wenn-Dann-Regeln für den Coach-Agenten, z. B. bei niedriger Body Battery und hoher Belastung."
+        }
+      },
+      "podcast": {
+        "titel": "Dein persönlicher Coach-Agent entsteht",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick: Wie klare Ein- und Ausgaben sowie Eskalationsregeln aus einer Idee einen verlässlichen Coach-Agenten machen."
+      },
+      "ankiDeckIds": [],
+      "neueKarten": 0,
+      "quizId": "woche-18",
+      "reflexionsfrage": "Welche Eskalationsregel bräuchte ein CPQ-Agent, der Angebote automatisch vorkonfiguriert – wann müsste zwingend ein Mensch entscheiden?",
+      "status": "offen"
+    },
+    {
+      "nummer": 19,
+      "monat": 5,
+      "titel": "Window Functions: ROW_NUMBER & PARTITION BY",
+      "beschreibung": "Das SQL-Werkzeug für Rankings und Vergleiche innerhalb von Gruppen.",
+      "schwierigkeit": "Experte",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Window Functions",
+            "PARTITION BY",
+            "Ranking-Abfragen"
+          ],
+          "zusammenfassung": "Window Functions berechnen Werte über ein Fenster von Zeilen, ohne die Zeilen wie bei GROUP BY zusammenzufassen – ideal für Rankings pro Gruppe."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "Window Functions Praxis",
+          "aufgabe": "Schreibe eine Abfrage, die pro Athlet den persönlichen Rekord (schnellste Pace) markiert, mit ROW_NUMBER() OVER (PARTITION BY Athlet ORDER BY Pace)."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "Agent-Datenbedarf prüfen",
+          "aufgabe": "Prüfe, welche Daten der FamilyFlow-Agent zur Laufzeit tatsächlich abrufen können muss (Google Calendar, Tasks, Trello)."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Ranking der eigenen Läufe",
+          "aufgabe": "Wende Window Functions gedanklich auf deine eigenen Laufdaten an: Was wäre dein schnellster Lauf pro Monat der letzten sechs Monate?"
+        }
+      },
+      "podcast": {
+        "titel": "Window Functions: ROW_NUMBER & PARTITION BY",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick: Wie Window Functions Rankings innerhalb von Gruppen berechnen, ohne wie GROUP BY Zeilen zu verschmelzen – mit einem Ranking-Beispiel aus echten Laufdaten."
+      },
+      "ankiDeckIds": [
+        "sql"
+      ],
+      "neueKarten": 0,
+      "quizId": "woche-19",
+      "reflexionsfrage": "Wie könnte eine Window-Function-Abfrage aussehen, die pro Kunde die zuletzt geänderte CPQ-Konfiguration markiert?",
+      "status": "offen"
+    },
+    {
+      "nummer": 20,
+      "monat": 5,
+      "titel": "Agenten im Unternehmenskontext: Chancen und Risiken",
+      "beschreibung": "Monatsabschluss: Was Agenten wirklich leisten können – und wo die Grenzen liegen.",
+      "schwierigkeit": "Experte",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Chancen von Agenten",
+            "Risiken & Kontrollverlust",
+            "Governance für autonome Systeme"
+          ],
+          "zusammenfassung": "Agenten bringen Effizienz, aber auch neue Risiken: falsche Werkzeugaufrufe, Kontrollverlust und schwer nachvollziehbare Entscheidungsketten. Gute Governance ist kein Nice-to-have, sondern Voraussetzung."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "Monatsrückblick Window Functions",
+          "aufgabe": "Schreibe eine eigene Window-Function-Abfrage, die eine für dich neue Frage zu deinen Trainingsdaten beantwortet."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "FamilyFlow-Agent Review",
+          "aufgabe": "Reviewe die Agent-Skizze aus Monat 5 kritisch: Wo könnte der Agent falsch entscheiden, und wie fängst du das ab?"
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Coach-Agent Review",
+          "aufgabe": "Reviewe die Coach-Agent-Logik aus Monat 5 kritisch: Welche Regel könnte in einer echten Situation falsch greifen?"
+        }
+      },
+      "podcast": {
+        "titel": "Agenten im Unternehmenskontext: Chancen und Risiken",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick zum Monatsabschluss: Effizienzgewinne durch Agenten stehen echten Risiken gegenüber – Kontrollverlust, fehlerhafte Werkzeugaufrufe, mangelnde Nachvollziehbarkeit – und warum Governance von Anfang an mitgeplant werden muss."
+      },
+      "ankiDeckIds": [],
+      "neueKarten": 0,
+      "quizId": "woche-20",
+      "reflexionsfrage": "Welche Kontrollmechanismen bräuchte ein Agent, der eigenständig CPQ-Angebote verändert, damit euer Management dem Ergebnis vertrauen kann?",
+      "status": "offen"
+    },
+    {
+      "nummer": 21,
+      "monat": 6,
+      "titel": "Komplexe SQL-Analysen: der schnellste Lauf pro Monat",
+      "beschreibung": "Alles bisher Gelernte kombiniert in einer echten Analyse-Abfrage.",
+      "schwierigkeit": "Experte",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Kombination von JOIN, GROUP BY, CTE, Window Functions"
+          ],
+          "zusammenfassung": "Komplexe Analysen entstehen selten aus einem neuen Trick, sondern aus der cleveren Kombination der bereits gelernten Bausteine."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "Komplexe Analyse bauen",
+          "aufgabe": "Baue eine vollständige Abfrage, die JOIN, eine CTE und eine Window Function kombiniert, um den schnellsten Lauf pro Monat je Athlet zu ermitteln."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "FamilyFlow 2.0 Vision skizzieren",
+          "aufgabe": "Skizziere die Vision für FamilyFlow 2.0: Welche drei KI-Funktionen würden den größten Unterschied machen?"
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Coach Björn V2 skizzieren",
+          "aufgabe": "Skizziere die Vision für Coach Björn V2 als vollständig persönlichen Laufcoach."
+        }
+      },
+      "podcast": {
+        "titel": "Komplexe SQL-Analysen: der schnellste Lauf pro Monat",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick: Wie JOIN, CTE und Window Functions zusammen eine Frage beantworten, die keine der drei Techniken allein lösen könnte."
+      },
+      "ankiDeckIds": [
+        "sql"
+      ],
+      "neueKarten": 0,
+      "quizId": "woche-21",
+      "reflexionsfrage": "Welche mehrstufige SQL-Analyse würde eurem CPQ-Team helfen, versteckte Muster in Konfigurationsfehlern zu erkennen?",
+      "status": "offen"
+    },
+    {
+      "nummer": 22,
+      "monat": 6,
+      "titel": "FamilyFlow 2.0: die Vision wird konkret",
+      "beschreibung": "Von der Idee zur priorisierten Roadmap für die nächste FamilyFlow-Ausbaustufe.",
+      "schwierigkeit": "Experte",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Roadmap-Priorisierung",
+            "MVP-Denken",
+            "von Vision zu Anforderungen"
+          ],
+          "zusammenfassung": "Eine gute Roadmap trennt zwischen 'sofort machbar', 'nächster Ausbauschritt' und 'große Vision' – dieses Denken ist Kern jeder Solution-Architecture-Arbeit."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "Review-Woche",
+          "aufgabe": "Wiederhole eine Abfrage aus den letzten sechs Monaten, die dir noch unsicher vorkam, und löse sie ohne Hilfe neu."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "FamilyFlow-Roadmap erstellen",
+          "aufgabe": "Erstelle aus der Vision aus Woche 21 eine priorisierte Roadmap mit konkreten nächsten Schritten."
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Vorbereitung Coach Björn V2",
+          "aufgabe": "Bereite die technischen Voraussetzungen für Coach Björn V2 vor (welche Daten, welche neuen Module)."
+        }
+      },
+      "podcast": {
+        "titel": "FamilyFlow 2.0: die Vision wird konkret",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick: Wie aus einer großen KI-Vision für FamilyFlow eine priorisierte, umsetzbare Roadmap wird."
+      },
+      "ankiDeckIds": [],
+      "neueKarten": 0,
+      "quizId": "woche-22",
+      "reflexionsfrage": "Wie würdet ihr eine große CPQ-Vision (z. B. 'volle KI-Unterstützung bei der Konfiguration') in eine priorisierte, realistische Roadmap übersetzen?",
+      "status": "offen"
+    },
+    {
+      "nummer": 23,
+      "monat": 6,
+      "titel": "Coach Björn V2: dein persönlicher Laufcoach",
+      "beschreibung": "Die Zusammenführung von Datenmodell, KPIs, KI-Coach und Agent zu einem stimmigen Ganzen.",
+      "schwierigkeit": "Experte",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Systemintegration",
+            "von Einzelmodulen zum Gesamtsystem"
+          ],
+          "zusammenfassung": "Die letzten fünf Monate haben einzelne Bausteine geschaffen – Datenmodell, KPIs, Prompting, Agentlogik. Diese Woche geht es darum, sie als ein zusammenhängendes System zu betrachten."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "Abschluss-Query",
+          "aufgabe": "Baue eine Abfrage, die Trainingskonsistenz, Formindex und Erholungsindex in einer einzigen Übersicht zusammenführt."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "FamilyFlow-Gesamtbild",
+          "aufgabe": "Betrachte FamilyFlow als Gesamtsystem: Datenmodell, Architektur, KI-Ideen, RAG und Agent – was fehlt noch zu einem stimmigen Ganzen?"
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Coach Björn V2 zusammenführen",
+          "aufgabe": "Führe Datenmodell, KPIs, KI-Coach-Feedback und Agentlogik zu einer zusammenhängenden Konzeptbeschreibung für Coach Björn V2 zusammen."
+        }
+      },
+      "podcast": {
+        "titel": "Coach Björn V2: dein persönlicher Laufcoach",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick: Wie aus fünf Monaten Einzelbausteinen ein zusammenhängendes Konzept für einen echten persönlichen Laufcoach wird."
+      },
+      "ankiDeckIds": [],
+      "neueKarten": 0,
+      "quizId": "woche-23",
+      "reflexionsfrage": "Wenn du ein CPQ- oder PIM-System als Gesamtarchitektur beschreiben müsstest statt als Einzelfunktionen: Was wären die drei wichtigsten Bausteine?",
+      "status": "offen"
+    },
+    {
+      "nummer": 24,
+      "monat": 6,
+      "titel": "Rückblick: vom Maschinenbauer zum Solution Architect",
+      "beschreibung": "Der Abschluss des Bootcamps: sechs Monate, zwei Produkte, ein neues fachliches Fundament.",
+      "schwierigkeit": "Experte",
+      "dauerMinuten": 360,
+      "bausteine": {
+        "theorie": {
+          "minuten": 120,
+          "themen": [
+            "Rückblick auf alle sechs Monate",
+            "Solution-Architecture-Denken im Alltag"
+          ],
+          "zusammenfassung": "Nach sechs Monaten zählt nicht 'ich habe SQL gelernt' oder 'ich habe KI gelernt', sondern: zwei funktionierende Produkte, ein belastbares Verständnis von Datenmodellen, APIs, RAG, Agenten und SQL."
+        },
+        "sql": {
+          "minuten": 60,
+          "thema": "Große Abschlussfrage",
+          "aufgabe": "Formuliere eine SQL-Abfrage, die du dir vor sechs Monaten nicht zugetraut hättest – und löse sie."
+        },
+        "familyflow": {
+          "minuten": 120,
+          "thema": "FamilyFlow: Bilanz ziehen",
+          "aufgabe": "Ziehe Bilanz: Welche der sechs Monatsthemen hat FamilyFlow am meisten vorangebracht?"
+        },
+        "coachBjoern": {
+          "minuten": 60,
+          "thema": "Coach Björn: Bilanz ziehen",
+          "aufgabe": "Ziehe Bilanz: Welche der sechs Monatsthemen hat Coach Björn am meisten vorangebracht?"
+        }
+      },
+      "podcast": {
+        "titel": "Rückblick: vom Maschinenbauer zum Solution Architect",
+        "dauerMinuten": 6,
+        "kapitel": [
+          {
+            "titel": "Kurzüberblick",
+            "zeit": "00:00"
+          }
+        ],
+        "skript": "Kurzüberblick zum Abschluss: ein Rückblick auf sechs Monate, zwei gewachsene Produkte und die Frage, wie sich der Blick auf Datenmodelle, APIs, RAG, Agenten und SQL seither verändert hat."
+      },
+      "ankiDeckIds": [],
+      "neueKarten": 0,
+      "quizId": "woche-24",
+      "reflexionsfrage": "Wenn du heute in einem Meeting bei camos säßest: Welche Frage würdest du jetzt stellen, die du vor sechs Monaten noch nicht hättest stellen können?",
+      "status": "offen"
+    }
+  ]
+}

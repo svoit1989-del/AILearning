@@ -1,0 +1,11 @@
+{
+  "darkMode": true,
+  "accentColor": "#E8A33D",
+  "fontSize": "normal",
+  "erinnerungen": {
+    "neueWoche": true,
+    "neueKarten": true,
+    "serieRetten": true,
+    "wochenabschluss": true
+  }
+}

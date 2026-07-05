@@ -1,0 +1,16 @@
+{
+  "achievements": [
+    { "id": "erste-woche", "titel": "Erste Schritte", "beschreibung": "Die erste Woche abgeschlossen.", "icon": "🌱", "bedingung": { "typ": "wochenAbgeschlossen", "schwellenwert": 1 } },
+    { "id": "erster-monat", "titel": "Ein Monat geschafft", "beschreibung": "4 Wochen abgeschlossen – Monat 1 ist im Kasten.", "icon": "🗓️", "bedingung": { "typ": "wochenAbgeschlossen", "schwellenwert": 4 } },
+    { "id": "quartal", "titel": "Ein Quartal voll", "beschreibung": "12 Wochen abgeschlossen.", "icon": "📈", "bedingung": { "typ": "wochenAbgeschlossen", "schwellenwert": 12 } },
+    { "id": "bootcamp-fertig", "titel": "Bootcamp abgeschlossen", "beschreibung": "Alle 24 Wochen abgeschlossen – vom Maschinenbauer zum Solution Architect.", "icon": "🏆", "bedingung": { "typ": "wochenAbgeschlossen", "schwellenwert": 24 } },
+    { "id": "karten-100", "titel": "100 Karten gelernt", "beschreibung": "100 Anki-Karten wiederholt.", "icon": "🧠", "bedingung": { "typ": "kartenGelernt", "schwellenwert": 100 } },
+    { "id": "karten-500", "titel": "500 Karten gelernt", "beschreibung": "500 Anki-Karten wiederholt.", "icon": "🧠", "bedingung": { "typ": "kartenGelernt", "schwellenwert": 500 } },
+    { "id": "aufgaben-100", "titel": "100 Aufgaben erledigt", "beschreibung": "100 Praxisaufgaben abgehakt.", "icon": "✅", "bedingung": { "typ": "aufgabenErledigt", "schwellenwert": 100 } },
+    { "id": "serie-7", "titel": "7-Tage-Serie", "beschreibung": "7 Tage in Folge aktiv gelernt.", "icon": "🔥", "bedingung": { "typ": "serieTage", "schwellenwert": 7 } },
+    { "id": "serie-30", "titel": "30-Tage-Serie", "beschreibung": "30 Tage in Folge aktiv gelernt.", "icon": "🔥", "bedingung": { "typ": "serieTage", "schwellenwert": 30 } },
+    { "id": "serie-365", "titel": "365-Tage-Serie", "beschreibung": "Ein ganzes Jahr in Folge aktiv gelernt.", "icon": "🔥", "bedingung": { "typ": "serieTage", "schwellenwert": 365 } },
+    { "id": "erstes-quiz", "titel": "Erstes Quiz bestanden", "beschreibung": "Das erste Wochenquiz abgeschlossen.", "icon": "🎯", "bedingung": { "typ": "quizAbsolviert", "schwellenwert": 1 } },
+    { "id": "alle-decks", "titel": "Alle Decks eröffnet", "beschreibung": "Aus jedem der 5 Anki-Decks mindestens eine Karte gelernt.", "icon": "📚", "bedingung": { "typ": "decksEroeffnet", "schwellenwert": 5 } }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "quizzes": [
+    {
+      "id": "woche-01",
+      "titel": "Quiz: Wie funktionieren Sprachmodelle?",
+      "fragen": [
+        {
+          "id": "w1-1",
+          "typ": "multiple-choice",
+          "frage": "Was ist die kleinste Verarbeitungseinheit eines Sprachmodells?",
+          "optionen": [
+            "Ein ganzer Satz",
+            "Ein Token",
+            "Ein Absatz",
+            "Ein Embedding"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Ein Token ist die kleinste Einheit, oft ein Wortstück statt eines ganzen Worts."
+        },
+        {
+          "id": "w1-2",
+          "typ": "multiple-choice",
+          "frage": "Was beschreibt der Begriff 'Halluzination' bei einem LLM am besten?",
+          "optionen": [
+            "Das Modell verweigert die Antwort",
+            "Das Modell erzeugt plausibel klingende, aber falsche Inhalte",
+            "Das Modell stürzt ab",
+            "Das Modell übersetzt falsch"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Halluzination bedeutet: selbstbewusst formuliert, aber inhaltlich falsch."
+        },
+        {
+          "id": "w1-3",
+          "typ": "luecke",
+          "frage": "Ein LLM sagt jeweils das ___ folgende Token voraus.",
+          "antwort": "wahrscheinlichste",
+          "erklaerung": "Das Grundprinzip eines LLM ist die Vorhersage des statistisch wahrscheinlichsten nächsten Tokens."
+        },
+        {
+          "id": "w1-4",
+          "typ": "multiple-choice",
+          "frage": "Wofür werden Embeddings vor allem genutzt?",
+          "optionen": [
+            "Um Texte zu verschlüsseln",
+            "Um Ähnlichkeiten zwischen Inhalten mathematisch vergleichbar zu machen",
+            "Um Tippfehler zu korrigieren",
+            "Um die Antwortlänge zu begrenzen"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Embeddings übersetzen Inhalt in Zahlen, damit Ähnlichkeit berechenbar wird – Grundlage für semantische Suche und RAG."
+        }
+      ]
+    },
+    {
+      "id": "woche-02",
+      "titel": "Quiz: Unternehmens-KI vs. ChatGPT",
+      "fragen": [
+        {
+          "id": "w2-1",
+          "typ": "multiple-choice",
+          "frage": "Was unterscheidet Unternehmens-KI am meisten von einem öffentlichen Chat-Tool?",
+          "optionen": [
+            "Die Schriftart der Antworten",
+            "Der Zugriff auf unternehmenseigenen Kontext bei gleichzeitigem Datenschutz",
+            "Die Anzahl der Nutzer",
+            "Die Antwortgeschwindigkeit"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Unternehmens-KI muss eigenen Kontext einbeziehen können, ohne sensible Daten preiszugeben."
+        },
+        {
+          "id": "w2-2",
+          "typ": "multiple-choice",
+          "frage": "Welche Frage gehört typischerweise in die frühe Architekturphase eines KI-Projekts?",
+          "optionen": [
+            "Welche Schriftgröße nutzt die UI?",
+            "Wo laufen die Modelle und wo liegen die Daten?",
+            "Welche Farbe hat der Chat-Button?",
+            "Wie viele Emojis soll die KI nutzen?"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Cloud vs. On-Prem und Datenzugriff sind Architekturentscheidungen, keine Detailfragen."
+        },
+        {
+          "id": "w2-3",
+          "typ": "luecke",
+          "frage": "Ein interner Assistent, der Kolleg:innen bei der Produktkonfiguration hilft, ist ein typischer ___-Anwendungsfall.",
+          "antwort": "Unternehmens-KI",
+          "erklaerung": "Solche internen Assistenten sind ein klassisches Beispiel für Unternehmens-KI-Anwendungsfälle."
+        }
+      ]
+    },
+    {
+      "id": "woche-03",
+      "titel": "Quiz: RAG verständlich erklärt",
+      "fragen": [
+        {
+          "id": "w3-1",
+          "typ": "multiple-choice",
+          "frage": "Wofür steht RAG?",
+          "optionen": [
+            "Retrieval Augmented Generation",
+            "Rapid API Gateway",
+            "Recurrent Agent Graph",
+            "Random Access Generation"
+          ],
+          "antwortIndex": 0,
+          "erklaerung": "RAG steht für Retrieval Augmented Generation."
+        },
+        {
+          "id": "w3-2",
+          "typ": "multiple-choice",
+          "frage": "Wann ist RAG typischerweise die bessere Wahl gegenüber Fine-Tuning?",
+          "optionen": [
+            "Wenn sich das Wissen häufig ändert",
+            "Wenn das Modell einen neuen Tonfall lernen soll",
+            "Wenn keine Dokumente vorhanden sind",
+            "Nie, Fine-Tuning ist immer besser"
+          ],
+          "antwortIndex": 0,
+          "erklaerung": "RAG eignet sich besonders für Wissen, das sich häufig aktualisiert, z. B. ein Produktkatalog."
+        },
+        {
+          "id": "w3-3",
+          "typ": "luecke",
+          "frage": "Bei RAG werden Dokumente zunächst in ___ umgewandelt und in einer Vektordatenbank abgelegt.",
+          "antwort": "Embeddings",
+          "erklaerung": "Embeddings machen Dokumente durchsuchbar, weil Ähnlichkeit berechenbar wird."
+        },
+        {
+          "id": "w3-4",
+          "typ": "multiple-choice",
+          "frage": "Welche der folgenden Quellen eignet sich typischerweise für ein RAG-System?",
+          "optionen": [
+            "Handbücher und Produktdaten",
+            "Zufallszahlen",
+            "Bildschirmauflösung",
+            "CPU-Takt"
+          ],
+          "antwortIndex": 0,
+          "erklaerung": "Handbücher, Produktdaten, Wikis, PDFs und Datenbanken sind klassische RAG-Datenquellen."
+        }
+      ]
+    },
+    {
+      "id": "woche-04",
+      "titel": "Quiz: MCP für Nicht-Programmierer",
+      "fragen": [
+        {
+          "id": "w4-1",
+          "typ": "multiple-choice",
+          "frage": "Wofür steht MCP?",
+          "optionen": [
+            "Model Context Protocol",
+            "Multi Cloud Platform",
+            "Managed Content Pipeline",
+            "Model Control Panel"
+          ],
+          "antwortIndex": 0,
+          "erklaerung": "MCP steht für Model Context Protocol."
+        },
+        {
+          "id": "w4-2",
+          "typ": "multiple-choice",
+          "frage": "Welches Problem löst MCP?",
+          "optionen": [
+            "Es macht Modelle schneller",
+            "Es standardisiert die Verbindung von Modellen mit Tools und Datenquellen",
+            "Es übersetzt zwischen Sprachen",
+            "Es komprimiert Trainingsdaten"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "MCP ist die gemeinsame 'Steckerleiste' zwischen KI-Modellen und Werkzeugen wie Datenbanken oder Kalendern."
+        },
+        {
+          "id": "w4-3",
+          "typ": "luecke",
+          "frage": "Wenn Schritte fest definiert sind und sich nicht ändern, reicht meist ein ___ statt eines Agenten.",
+          "antwort": "Workflow",
+          "erklaerung": "Ein fester Workflow ist vorhersehbarer und einfacher zu prüfen als ein Agent."
+        },
+        {
+          "id": "w4-4",
+          "typ": "multiple-choice",
+          "frage": "Wann lohnt sich ein Agent besonders?",
+          "optionen": [
+            "Wenn alle Schritte immer identisch ablaufen",
+            "Wenn Entscheidungen und mehrere Werkzeuge dynamisch benötigt werden",
+            "Wenn keine Daten vorhanden sind",
+            "Nie, Workflows reichen immer"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Ein Agent lohnt sich, wenn die Anzahl möglicher Situationen zu groß ist, um sie fest als Workflow abzubilden."
+        }
+      ]
+    },
+    {
+      "id": "woche-05",
+      "titel": "Quiz: Agenten versus Workflows (Vertiefung)",
+      "fragen": [
+        {
+          "id": "w5-1",
+          "typ": "multiple-choice",
+          "frage": "Was beschreibt Tool-Use bei einem Agenten am besten?",
+          "optionen": [
+            "Die grafische Oberfläche des Agenten",
+            "Die Fähigkeit, gezielt externe Werkzeuge einzusetzen",
+            "Die Trainingsdauer des Modells",
+            "Die Anzahl der Nutzer"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Tool-Use beschreibt, wie ein Agent gezielt Werkzeuge auswählt und einsetzt, um eine Aufgabe zu lösen."
+        },
+        {
+          "id": "w5-2",
+          "typ": "multiple-choice",
+          "frage": "Warum sind die meisten Unternehmensprozesse eher Workflows als Agenten?",
+          "optionen": [
+            "Weil Workflows billiger in der Werbung sind",
+            "Weil feste, vorhersehbare Abläufe leichter zu prüfen sind",
+            "Weil Agenten technisch unmöglich sind",
+            "Weil Workflows keine Daten brauchen"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Vorhersehbarkeit und Prüfbarkeit sprechen in vielen Fällen für einen festen Workflow."
+        }
+      ]
+    },
+    {
+      "id": "woche-06",
+      "titel": "Quiz: APIs für Teamleiter",
+      "fragen": [
+        {
+          "id": "w6-1",
+          "typ": "multiple-choice",
+          "frage": "Wofür steht REST?",
+          "optionen": [
+            "Representational State Transfer",
+            "Remote Execution Service Tool",
+            "Rapid Endpoint Streaming Technology",
+            "Response State Transfer"
+          ],
+          "antwortIndex": 0,
+          "erklaerung": "REST steht für Representational State Transfer."
+        },
+        {
+          "id": "w6-2",
+          "typ": "multiple-choice",
+          "frage": "Welche HTTP-Methode wird zum Lesen von Daten verwendet?",
+          "optionen": [
+            "POST",
+            "GET",
+            "DELETE",
+            "PUT"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "GET wird verwendet, um Daten zu lesen."
+        },
+        {
+          "id": "w6-3",
+          "typ": "multiple-choice",
+          "frage": "Welche HTTP-Methode wird zum Anlegen neuer Daten verwendet?",
+          "optionen": [
+            "GET",
+            "DELETE",
+            "POST",
+            "PUT"
+          ],
+          "antwortIndex": 2,
+          "erklaerung": "POST wird verwendet, um neue Daten anzulegen."
+        },
+        {
+          "id": "w6-4",
+          "typ": "luecke",
+          "frage": "Das Standardformat für strukturierte Datenübertragung zwischen APIs heißt ___.",
+          "antwort": "JSON",
+          "erklaerung": "JSON ist das gängigste Format für strukturierte Datenübertragung."
+        }
+      ]
+    },
+    {
+      "id": "woche-07",
+      "titel": "Quiz: SQL für Architekten",
+      "fragen": [
+        {
+          "id": "w7-1",
+          "typ": "multiple-choice",
+          "frage": "Was ist der Unterschied zwischen INNER JOIN und LEFT JOIN?",
+          "optionen": [
+            "Kein Unterschied",
+            "INNER JOIN liefert nur Treffer in beiden Tabellen, LEFT JOIN alle Datensätze der linken Tabelle",
+            "LEFT JOIN ist immer langsamer",
+            "INNER JOIN funktioniert nur mit einer Tabelle"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "INNER JOIN zeigt nur Treffer in beiden Tabellen, LEFT JOIN zeigt zusätzlich alle linken Datensätze ohne Treffer."
+        },
+        {
+          "id": "w7-2",
+          "typ": "multiple-choice",
+          "frage": "Wofür wird GROUP BY verwendet?",
+          "optionen": [
+            "Zum Sortieren von Ergebnissen",
+            "Zum Gruppieren von Datensätzen für Aggregationen",
+            "Zum Löschen von Duplikaten",
+            "Zum Verschlüsseln von Daten"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "GROUP BY gruppiert Datensätze, damit z. B. Durchschnitt oder Summe pro Gruppe berechnet werden können."
+        },
+        {
+          "id": "w7-3",
+          "typ": "luecke",
+          "frage": "___() zählt die Anzahl der Datensätze in einer Abfrage.",
+          "antwort": "COUNT",
+          "erklaerung": "COUNT() ist die Standardfunktion zum Zählen von Datensätzen."
+        }
+      ]
+    },
+    {
+      "id": "woche-08",
+      "titel": "Quiz: Datenmodelle in PIM und CPQ",
+      "fragen": [
+        {
+          "id": "w8-1",
+          "typ": "multiple-choice",
+          "frage": "Was verwaltet ein PIM-System typischerweise?",
+          "optionen": [
+            "Bewegungsdaten wie einzelne Angebote",
+            "Stammdaten wie Produkte und Attribute",
+            "Nur Kundendaten",
+            "Nur Rechnungen"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Ein PIM-System verwaltet vor allem stabile Stammdaten wie Produkte, Varianten und Attribute."
+        },
+        {
+          "id": "w8-2",
+          "typ": "multiple-choice",
+          "frage": "Was ist ein Beispiel für Bewegungsdaten in einem CPQ-System?",
+          "optionen": [
+            "Eine Produktkategorie",
+            "Ein konkretes Angebot zu einem bestimmten Zeitpunkt",
+            "Der Firmenname",
+            "Eine Attributdefinition"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Ein konkretes Angebot mit Preis und Konfiguration zu einem Zeitpunkt ist klassische Bewegungsdaten."
+        },
+        {
+          "id": "w8-3",
+          "typ": "luecke",
+          "frage": "CPQ steht für Configure, Price, ___.",
+          "antwort": "Quote",
+          "erklaerung": "CPQ steht für Configure, Price, Quote."
+        }
+      ]
+    }
+  ]
+}

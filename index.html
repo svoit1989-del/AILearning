@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AI Learning Coach</title>
+<meta name="description" content="Persönlicher Lerncoach für SQL, KI, MCP und Solution Architecture — vollständig lokal, keine Server, keine Accounts." />
+<meta name="theme-color" content="#0F1B2D" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      KONSTRUKTIONSHEFT
+      <strong>AI Learning Coach</strong>
+    </div>
+    <nav id="sidebar-nav"></nav>
+  </aside>
+
+  <main class="main">
+    <div id="view"></div>
+  </main>
+</div>
+
+<nav class="tabbar" id="tab-nav"></nav>
+
+<!-- Basis: Storage-Wrapper zuerst -->
+<script src="js/storage.js"></script>
+<!-- Core: Daten, Router, Navigation, Gamification -->
+<script src="js/app.js"></script>
+<!-- Views (Reihenfolge untereinander unkritisch, da nur Funktionsdefinitionen) -->
+<script src="js/dashboard.js"></script>
+<script src="js/week.js"></script>
+<script src="js/anki.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/podcast.js"></script>
+<script src="js/knowledge.js"></script>
+<script src="js/erfolge.js"></script>
+<script src="js/progress-view.js"></script>
+<script src="js/einstellungen.js"></script>
+<script src="js/notifications.js"></script>
+</body>
+</html>

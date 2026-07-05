@@ -1,0 +1,44 @@
+{
+  "bereiche": [
+    { "id": "ki", "name": "KI Grundlagen", "farbe": "#E8A33D" },
+    { "id": "rag", "name": "RAG", "farbe": "#4FD1C5" },
+    { "id": "mcp", "name": "Agenten & MCP", "farbe": "#7C93C7" },
+    { "id": "apis", "name": "APIs", "farbe": "#C77C9E" },
+    { "id": "sql", "name": "SQL", "farbe": "#6FCF97" },
+    { "id": "sa", "name": "Solution Architecture", "farbe": "#E86A5C" }
+  ],
+  "knoten": [
+    { "id": "ki-llm", "bereich": "ki", "name": "Large Language Models", "level": 1, "abhaengigkeiten": [], "beschreibung": "Grundprinzip: Vorhersage des wahrscheinlichsten nächsten Tokens." },
+    { "id": "ki-token", "bereich": "ki", "name": "Tokens", "level": 1, "abhaengigkeiten": ["ki-llm"], "beschreibung": "Die kleinste Verarbeitungseinheit eines Sprachmodells." },
+    { "id": "ki-embedding", "bereich": "ki", "name": "Embeddings", "level": 1, "abhaengigkeiten": ["ki-llm"], "beschreibung": "Numerische Repräsentation von Inhalt für Ähnlichkeitssuche." },
+    { "id": "ki-halluzination", "bereich": "ki", "name": "Halluzination", "level": 1, "abhaengigkeiten": ["ki-llm"], "beschreibung": "Plausibel klingende, aber falsche KI-Ausgaben." },
+    { "id": "ki-unternehmens", "bereich": "ki", "name": "Unternehmens-KI", "level": 2, "abhaengigkeiten": ["ki-llm"], "beschreibung": "KI mit Unternehmenskontext bei gleichzeitigem Datenschutz." },
+    { "id": "ki-prompting", "bereich": "ki", "name": "Prompt Engineering", "level": 2, "abhaengigkeiten": ["ki-llm"], "beschreibung": "Rolle, Kontext und Format gezielt einsetzen." },
+
+    { "id": "rag-grundlagen", "bereich": "rag", "name": "RAG Grundlagen", "level": 2, "abhaengigkeiten": ["ki-embedding"], "beschreibung": "Wissen zur Laufzeit aus echten Dokumenten ergänzen." },
+    { "id": "rag-vs-finetuning", "bereich": "rag", "name": "RAG vs. Fine-Tuning", "level": 2, "abhaengigkeiten": ["rag-grundlagen"], "beschreibung": "Wann RAG die bessere Wahl ist." },
+    { "id": "rag-praxis", "bereich": "rag", "name": "RAG in der Praxis", "level": 3, "abhaengigkeiten": ["rag-grundlagen"], "beschreibung": "Chunking und Vektor-Suche für echte Dokumente." },
+
+    { "id": "mcp-protokoll", "bereich": "mcp", "name": "Model Context Protocol", "level": 2, "abhaengigkeiten": ["ki-llm"], "beschreibung": "Standardisierte Verbindung von Modellen mit Tools." },
+    { "id": "mcp-agent-vs-workflow", "bereich": "mcp", "name": "Agent vs. Workflow", "level": 2, "abhaengigkeiten": ["mcp-protokoll"], "beschreibung": "Wann sich ein Agent lohnt und wann ein fester Workflow reicht." },
+    { "id": "mcp-agent-praxis", "bereich": "mcp", "name": "Agenten in der Praxis", "level": 3, "abhaengigkeiten": ["mcp-agent-vs-workflow"], "beschreibung": "Ein/Ausgaben, Tool-Use und Entscheidungsregeln." },
+
+    { "id": "api-grundlagen", "bereich": "apis", "name": "APIs", "level": 1, "abhaengigkeiten": [], "beschreibung": "Standardisierte Schnittstelle zwischen Anwendungen." },
+    { "id": "api-rest", "bereich": "apis", "name": "REST & HTTP-Methoden", "level": 1, "abhaengigkeiten": ["api-grundlagen"], "beschreibung": "GET, POST, PUT, DELETE." },
+    { "id": "api-json", "bereich": "apis", "name": "JSON", "level": 1, "abhaengigkeiten": ["api-grundlagen"], "beschreibung": "Standardformat für strukturierte Datenübertragung." },
+
+    { "id": "sql-select", "bereich": "sql", "name": "SELECT", "level": 1, "abhaengigkeiten": [], "beschreibung": "Spalten auswählen." },
+    { "id": "sql-where", "bereich": "sql", "name": "WHERE", "level": 1, "abhaengigkeiten": ["sql-select"], "beschreibung": "Datensätze filtern." },
+    { "id": "sql-orderby", "bereich": "sql", "name": "ORDER BY", "level": 1, "abhaengigkeiten": ["sql-where"], "beschreibung": "Ergebnisse sortieren." },
+    { "id": "sql-join", "bereich": "sql", "name": "JOIN", "level": 2, "abhaengigkeiten": ["sql-orderby"], "beschreibung": "Tabellen über Schlüssel verbinden." },
+    { "id": "sql-groupby", "bereich": "sql", "name": "GROUP BY", "level": 2, "abhaengigkeiten": ["sql-join"], "beschreibung": "Gruppieren für Aggregationen." },
+    { "id": "sql-case-union", "bereich": "sql", "name": "CASE & UNION", "level": 2, "abhaengigkeiten": ["sql-groupby"], "beschreibung": "Bedingte Logik und zusammengeführte Ergebnisse." },
+    { "id": "sql-cte", "bereich": "sql", "name": "CTE", "level": 3, "abhaengigkeiten": ["sql-groupby"], "beschreibung": "Abfragen in lesbare Zwischenschritte zerlegen." },
+    { "id": "sql-window", "bereich": "sql", "name": "Window Functions", "level": 3, "abhaengigkeiten": ["sql-cte"], "beschreibung": "Rankings innerhalb von Gruppen, z. B. ROW_NUMBER()." },
+
+    { "id": "sa-stammdaten", "bereich": "sa", "name": "Stammdaten vs. Bewegungsdaten", "level": 2, "abhaengigkeiten": ["sql-groupby", "api-rest"], "beschreibung": "Das universelle Grundmuster jeder Datenmodellierung." },
+    { "id": "sa-datenmodellierung", "bereich": "sa", "name": "Datenmodellierung", "level": 2, "abhaengigkeiten": ["sa-stammdaten"], "beschreibung": "Entitäten, Beziehungen und Architektur sauber trennen." },
+    { "id": "sa-governance", "bereich": "sa", "name": "Governance für autonome Systeme", "level": 3, "abhaengigkeiten": ["mcp-agent-praxis"], "beschreibung": "Kontrollmechanismen für Agenten im Unternehmenskontext." },
+    { "id": "sa-rolle", "bereich": "sa", "name": "Die Rolle des Solution Architect", "level": 3, "abhaengigkeiten": ["sa-datenmodellierung", "sa-governance"], "beschreibung": "Zwischen Fachbereich, Management und Entwicklung vermitteln." }
+  ]
+}
