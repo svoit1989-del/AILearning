@@ -2,7 +2,7 @@
 // Vorgelesen wird Satz für Satz: Viele Browser brechen lange Texte ab, und
 // Pause/Weiter der Schnittstelle ist auf Handys unzuverlässig. Pause merkt sich
 // deshalb den Satz und startet dort neu.
-const podcastPlayer = { saetze: [], index: 0, laeuft: false, lauf: 0, aeusserung: null, waechter: null, anzeige: () => {} };
+const podcastPlayer = { saetze: [], index: 0, laeuft: false, lauf: 0, aeusserung: null, stimmen: [null], stimme: 0, waechter: null, anzeige: () => {} };
 
 function podcastSaetze(text) {
   const teile = [];
@@ -17,9 +17,12 @@ function podcastSaetze(text) {
   return teile;
 }
 
-function deutscheStimme() {
-  const stimmen = window.speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang));
-  return stimmen.find(v => v.localService) || stimmen[0] || null;
+// Handys melden auch Stimmen, die gar nicht installiert sind. Deshalb der Reihe nach:
+// erst die Standardstimme des Geräts (null), dann einzelne deutsche Stimmen.
+function podcastStimmen() {
+  const deutsch = window.speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang));
+  const lokal = deutsch.filter(v => v.localService), netz = deutsch.filter(v => !v.localService);
+  return [null, ...lokal.slice(0, 2), ...netz.slice(0, 2), ...lokal.slice(2, 4)];
 }
 
 function podcastSprich() {
@@ -34,20 +37,36 @@ function podcastSprich() {
   const a = new SpeechSynthesisUtterance(p.saetze[p.index]);
   p.aeusserung = a; // Referenz halten, sonst fehlt in manchen Browsern das Ende-Ereignis
   a.lang = 'de-DE';
-  const stimme = deutscheStimme();
-  if (stimme) a.voice = stimme;
+  if (p.stimmen[p.stimme]) a.voice = p.stimmen[p.stimme];
   const gueltig = () => p.laeuft && p.lauf === lauf;
   a.onstart = () => { if (gueltig()) { clearTimeout(p.waechter); p.anzeige(`Liest vor: Abschnitt ${p.index + 1} von ${p.saetze.length}`); } };
   a.onend = () => { if (gueltig()) { p.index++; podcastSprich(); } };
-  a.onerror = (e) => { if (gueltig()) podcastFehler(e.error); };
-  p.waechter = setTimeout(() => { if (gueltig()) podcastFehler('kein Start'); }, 6000);
+  a.onerror = (e) => { if (gueltig()) podcastNaechsteStimme(e.error); };
+  p.waechter = setTimeout(() => { if (gueltig()) podcastNaechsteStimme('kein Start'); }, 5000);
   synth.speak(a);
 }
 
+// Klappt eine Stimme nicht, denselben Satz mit der nächsten versuchen.
+function podcastNaechsteStimme(grund) {
+  const p = podcastPlayer;
+  clearTimeout(p.waechter);
+  const lauf = ++p.lauf; // späte Ereignisse des Fehlversuchs ignorieren
+  window.speechSynthesis.cancel();
+  if (p.stimme + 1 >= p.stimmen.length) { podcastFehler(grund); return; }
+  p.stimme++;
+  p.anzeige(`Andere Stimme wird versucht (${p.stimme + 1} von ${p.stimmen.length}) …`);
+  setTimeout(() => { if (p.laeuft && p.lauf === lauf) podcastSprich(); }, 150);
+}
+
 function podcastFehler(grund) {
+  const p = podcastPlayer;
   podcastPause();
+  p.stimme = 0;
   console.warn('Sprachausgabe:', grund);
-  podcastPlayer.anzeige(`Das Vorlesen startet nicht (${grund}). Prüfe die Medienlautstärke und ob in den Handy-Einstellungen unter „Sprachausgabe“ eine deutsche Stimme installiert ist. Den Text kannst du unten lesen.`);
+  const deutsche = p.stimmen.length - 1;
+  p.anzeige(`Dein Gerät kann gerade nicht vorlesen (${grund}, ${deutsche} deutsche ${deutsche === 1 ? 'Stimme' : 'Stimmen'} versucht). `
+    + 'Auf Android hilft meist: In den Handy-Einstellungen nach „Sprachausgabe“ oder „Text-in-Sprache“ suchen, die Google-Sprachausgabe auswählen und dort Deutsch herunterladen. '
+    + 'Danach den Browser ganz schließen und neu öffnen. Den Text kannst du unten lesen.');
 }
 
 function podcastStart() {
@@ -55,6 +74,8 @@ function podcastStart() {
   if (p.laeuft) return;
   if (synth.speaking || synth.pending) synth.cancel();
   if (synth.paused) synth.resume(); // sonst bleibt nach einer alten Pause alles stumm
+  p.stimmen = podcastStimmen();
+  if (p.stimme >= p.stimmen.length) p.stimme = 0;
   p.laeuft = true;
   p.lauf++;
   p.anzeige('Vorlesen startet …');
