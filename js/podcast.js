@@ -2,7 +2,7 @@
 // Vorgelesen wird Satz für Satz: Viele Browser brechen lange Texte ab, und
 // Pause/Weiter der Schnittstelle ist auf Handys unzuverlässig. Pause merkt sich
 // deshalb den Satz und startet dort neu.
-const podcastPlayer = { saetze: [], index: 0, laeuft: false, lauf: 0, aeusserung: null, stimmen: [null], stimme: 0, waechter: null, anzeige: () => {} };
+const podcastPlayer = { saetze: [], index: 0, laeuft: false, lauf: 0, woche: null, text: '', aeusserung: null, stimmen: [null], stimme: 0, waechter: null, anzeige: () => {} };
 
 function podcastSaetze(text) {
   const teile = [];
@@ -92,7 +92,7 @@ function podcastPause() {
 
 function podcastStopp() {
   if (podcastPlayer.laeuft) podcastPause();
-  podcastPlayer.index = 0;
+  Object.assign(podcastPlayer, { index: 0, woche: null, text: '' });
 }
 
 function renderPodcastUebersicht(view, wocheNr) {
@@ -109,7 +109,7 @@ function renderPodcastUebersicht(view, wocheNr) {
         <a href="#/podcast/${w.nummer}" class="card card--sheet card--woche">
           <p class="card__eyebrow">BLATT ${String(w.nummer).padStart(2, '0')}</p>
           <h3 class="card__title">${w.podcast.titel}</h3>
-          <p class="card__meta">${w.podcast.dauerMinuten} min ${progress.podcastGehoert[w.nummer] ? '· ✓ gehört' : ''}</p>
+          <p class="card__meta">${progress.podcastGehoert[w.nummer] ? '✓ Gehört' : 'Noch nicht gehört'}</p>
         </a>`).join('')}
     </div>`;
 }
@@ -117,59 +117,67 @@ function renderPodcastUebersicht(view, wocheNr) {
 function renderPodcastPlayer(view, wocheNr) {
   const w = getWeek(wocheNr);
   if (!w) { view.innerHTML = `<p>Folge nicht gefunden.</p>`; return; }
-  const gehoert = !!progress.podcastGehoert[w.nummer];
-
   view.innerHTML = `
     <header class="page-head">
-      <p class="page-head__eyebrow">PODCAST · BLATT ${String(w.nummer).padStart(2, '0')}</p>
+      <p class="page-head__eyebrow">PODCAST · WOCHE ${w.nummer}</p>
       <h1>${w.podcast.titel}</h1>
-      <p class="page-head__sub">${w.podcast.dauerMinuten} min</p>
     </header>
+    ${podcastHtml(w, true)}`;
+  verbindePodcast(w);
+}
 
-    <section class="card card--sheet">
+// Player für die Folge einer Woche, genutzt in der Wochenansicht und auf der Folgenseite
+function podcastHtml(w, textOffen = false) {
+  return `
+    <section class="card card--sheet" id="podcast">
+      <p class="card__eyebrow">🎧 Podcast</p>
+      <h3>${w.podcast.titel}</h3>
       <div class="player-controls">
-        <button class="btn btn--accent" id="btn-play">▶ Vorlesen</button>
-        <button class="btn" id="btn-pause">⏸ Pause</button>
-        <button class="btn" id="btn-stop">⏹ Stopp</button>
+        <button type="button" class="btn btn--accent" id="btn-play">▶ Vorlesen</button>
+        <button type="button" class="btn" id="btn-pause">⏸ Pause</button>
+        <button type="button" class="btn" id="btn-stop">⏹ Stopp</button>
       </div>
       <p class="card__meta" id="tts-hinweis" role="status"></p>
-    </section>
+      <details class="aufklappen" ${textOffen ? 'open' : ''}>
+        <summary>Themen und Text</summary>
+        <ul class="kapitelliste">${w.podcast.kapitel.map(k => `<li>${k.titel}</li>`).join('')}</ul>
+        <p class="podcast-skript">${w.podcast.skript.replace(/\n+/g, '<br><br>')}</p>
+      </details>
+      <label class="baustein__head">
+        <input type="checkbox" id="chk-gehoert" ${progress.podcastGehoert[w.nummer] ? 'checked' : ''}/>
+        <span>Als gehört markieren</span>
+      </label>
+    </section>`;
+}
 
-    <section class="card card--sheet">
-      <p class="card__eyebrow">Kapitel</p>
-      <ul class="kapitelliste">
-        ${w.podcast.kapitel.map(k => `<li><span class="kapitelliste__zeit">${k.zeit}</span> ${k.titel}</li>`).join('')}
-      </ul>
-    </section>
-
-    <section class="card card--sheet">
-      <p class="card__eyebrow">Skript</p>
-      <p class="podcast-skript">${w.podcast.skript.replace(/\n/g, '<br><br>')}</p>
-    </section>
-
-    <label class="baustein__head">
-      <input type="checkbox" id="chk-gehoert" ${gehoert ? 'checked' : ''}/>
-      <span>Als gehört markieren</span>
-    </label>
-  `;
-
+function verbindePodcast(w) {
+  const p = podcastPlayer;
   const hinweis = document.getElementById('tts-hinweis');
   const [play, pause, stopp] = ['btn-play', 'btn-pause', 'btn-stop'].map(id => document.getElementById(id));
   if (!('speechSynthesis' in window)) {
     hinweis.textContent = 'Dein Browser unterstützt keine Sprachausgabe. Lies den Text einfach unten.';
     [play, pause, stopp].forEach(b => { b.disabled = true; });
   } else {
-    podcastStopp();
-    podcastPlayer.saetze = podcastSaetze(w.podcast.skript);
-    podcastPlayer.anzeige = (text) => { hinweis.textContent = text; };
-    window.speechSynthesis.getVoices(); // stößt das Laden der Stimmen an
+    p.anzeige = (text) => { p.text = text; hinweis.textContent = text; };
+    if (p.woche === w.nummer) {
+      hinweis.textContent = p.text; // Ansicht wurde nur neu gezeichnet, das Vorlesen läuft weiter
+    } else {
+      podcastStopp();
+      p.woche = w.nummer;
+      p.saetze = podcastSaetze(w.podcast.skript);
+      window.speechSynthesis.getVoices(); // stößt das Laden der Stimmen an
+    }
     play.addEventListener('click', podcastStart);
     pause.addEventListener('click', () => {
-      if (!podcastPlayer.laeuft) return;
+      if (!p.laeuft) return;
       podcastPause();
-      hinweis.textContent = `Pause bei Abschnitt ${podcastPlayer.index + 1} von ${podcastPlayer.saetze.length}. „Vorlesen“ macht hier weiter.`;
+      p.anzeige(`Pause bei Abschnitt ${p.index + 1} von ${p.saetze.length}. „Vorlesen“ macht hier weiter.`);
     });
-    stopp.addEventListener('click', () => { podcastStopp(); hinweis.textContent = 'Gestoppt.'; });
+    stopp.addEventListener('click', () => {
+      podcastPause();
+      p.index = 0;
+      p.anzeige('Gestoppt.');
+    });
   }
 
   document.getElementById('chk-gehoert').addEventListener('change', (e) => {

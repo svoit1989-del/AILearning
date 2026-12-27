@@ -70,12 +70,9 @@ function renderWochenansicht(view, nummer) {
       ${bausteinKarte('coachBjoern', 'Coach Björn', '', w.bausteine.coachBjoern)}
     </section>
 
+    ${podcastHtml(w)}
+
     <section class="grid grid--two">
-      <a href="#/podcast/${w.nummer}" class="card card--sheet card--link">
-        <p class="card__eyebrow">🎧 Podcast</p>
-        <h3>${w.podcast.titel}</h3>
-        <p class="card__meta">${w.podcast.dauerMinuten} min · ${w.podcast.kapitel.length} Kapitel</p>
-      </a>
       <a href="#/anki/${w.ankiDeckIds[0] || DATA.decks[0].id}" class="card card--sheet card--link">
         <p class="card__eyebrow">🧠 Karteikarten</p>
         <h3>${w.neueKarten} neue Karten</h3>
@@ -101,6 +98,7 @@ function renderWochenansicht(view, nummer) {
     </section>
   `;
 
+  verbindePodcast(w);
   view.querySelectorAll('input[data-baustein]').forEach(cb => {
     cb.addEventListener('change', (e) => {
       toggleBaustein(e.target.dataset.woche, e.target.dataset.baustein, e.target.checked);

@@ -1,0 +1,268 @@
+{
+  "lektionen": [
+    {
+      "id": "ki-1",
+      "nummer": 1,
+      "titel": "Tokens und Kontextfenster",
+      "projekt": "Coach Björn",
+      "dauerMin": 10,
+      "idee": "Ein Sprachmodell ist ein Programm, das aus sehr vielen Texten gelernt hat, wie Sprache weitergeht. Es liest keine ganzen Wörter, sondern Tokens. Ein Token ist ein Textstück, oft nur ein Teil eines Wortes. Auch Zahlen, Leerzeichen und Satzzeichen kosten Tokens.\n\nAlles, was das Modell für eine Antwort sehen kann, muss in das Kontextfenster passen. Das ist sein Arbeitsspeicher für dieses Gespräch: deine Frage, mitgeschickte Daten, der bisherige Verlauf und die Antwort. Was nicht hineinpasst, sieht das Modell nicht.\n\nEin großes Fenster löst das Problem nur zum Teil. Mehr Text kostet mehr und dauert oft länger. Außerdem können wichtige Angaben zwischen vielen unwichtigen untergehen. Deshalb wählst du vorher aus, was für die Frage zählt.",
+      "beispiel": "Coach Björn soll die nächste Trainingswoche planen. Du könntest die komplette Historie mitschicken: Hunderte Einheiten mit Uhrzeit, Wetter und Notizen. Das meiste davon hilft bei der Frage nicht.\n\nBesser ist ein kurzer Wochenbericht:\nZiel: 10-km-Lauf in 8 Wochen\nLetzte Woche: 3 Läufe, 26 km\nVier Wochen davor: im Schnitt 24 km\nLängster Lauf: 12 km\nRückmeldung: Beine am Sonntag müde\n\nFünf Zeilen, und das Wesentliche ist drin. Die Summen rechnet die App selbst aus, denn Rechnen kann normaler Code zuverlässiger als ein Sprachmodell.",
+      "aufgabe": "Welche 5 Angaben gehören in deinen Wochenbericht für Coach Björn? Schreibe zu jeder in Stichworten, wofür das Modell sie braucht.",
+      "musterantwort": "1. Ziel und Termin: Darauf richtet sich der Plan aus.\n2. Umfang der letzten Woche: Das ist der Ausgangspunkt.\n3. Durchschnitt der Wochen davor: So wird ein Ausreißer erkennbar.\n4. Längste Einheit: Daran orientiert sich der nächste lange Lauf.\n5. Rückmeldung zum Befinden: Sie erklärt, was die Zahlen nicht zeigen.\n\nAndere Angaben sind auch richtig, wenn du ihren Nutzen begründen kannst. Weglassen kannst du zum Beispiel Uhrzeiten oder jede einzelne Einheit vom letzten Jahr.",
+      "merksatz": "Schick nicht alles mit, was du hast, sondern das, was die Frage braucht.",
+      "fragen": [
+        {
+          "frage": "Was ist ein Token?",
+          "optionen": [
+            "Ein Passwort für die KI",
+            "Ein Textstück, oft nur ein Teil eines Wortes",
+            "Immer genau ein Wort"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Modelle zerlegen Text in kleine Stücke. Lange oder seltene Wörter bestehen oft aus mehreren Tokens."
+        },
+        {
+          "frage": "Was passiert mit Daten, die nicht im Kontextfenster stehen?",
+          "optionen": [
+            "Das Modell sieht sie bei dieser Antwort nicht",
+            "Das Modell sucht sie sich automatisch selbst",
+            "Das Modell merkt sie sich für später"
+          ],
+          "antwortIndex": 0,
+          "erklaerung": "Das Modell arbeitet nur mit dem, was im Fenster steht, und mit dem, was es im Training gelernt hat."
+        },
+        {
+          "frage": "Warum ist ein kompakter Wochenbericht oft besser als die ganze Historie?",
+          "optionen": [
+            "Weil Modelle keine Zahlen lesen können",
+            "Weil lange Texte verboten sind",
+            "Weil er weniger kostet und das Wichtige nicht untergeht"
+          ],
+          "antwortIndex": 2,
+          "erklaerung": "Weniger, dafür passende Daten: Das spart Tokens, und die wichtigen Angaben fallen auf."
+        }
+      ]
+    },
+    {
+      "id": "ki-2",
+      "nummer": 2,
+      "titel": "Gute Prompts und feste Ausgabeformate",
+      "projekt": "Coach Björn",
+      "dauerMin": 10,
+      "idee": "Ein Prompt ist die Anweisung, die du einem Sprachmodell gibst. Je mehr darin offen bleibt, desto mehr muss das Modell raten. Ein guter Prompt klärt vier Dinge:\n\nRolle: Aus welcher Sicht soll das Modell antworten?\nDaten: Welche Angaben soll es verwenden?\nGrenzen: Was darf nicht passieren?\nFormat: Wie soll das Ergebnis aussehen?\n\nDas Format ist besonders wichtig, wenn eine App die Antwort weiterverarbeitet. Ein freier Text sieht jedes Mal anders aus. JSON ist dafür besser geeignet. Das ist ein Textformat, in dem jeder Wert einen festen Namen hat. Eine App kann es direkt einlesen.\n\nAm besten zeigst du ein kleines Muster des gewünschten Formats. Trotzdem kann eine Antwort einmal abweichen. Die App muss sie deshalb vor dem Speichern prüfen. Darum geht es in der nächsten Lektion.",
+      "beispiel": "Vager Prompt: „Mach mir einen Trainingsplan.“\n\nKlarer Prompt:\nDu bist Lauftrainer für Freizeitläufer.\nDaten: zuletzt 24 km pro Woche, 3 Lauftage, Ziel 10 km.\nGrenzen: höchstens 3 Einheiten pro Woche, sonntags frei.\nFormat: Antworte nur mit JSON nach diesem Muster, für 4 Wochen:\n{ \"wochen\": [ { \"nummer\": 1, \"einheiten\": [ { \"tag\": \"Dienstag\", \"art\": \"locker\", \"km\": 6 } ] } ] }\n\nJetzt weiß Coach Björn genau, wo Tag, Art und Kilometer stehen.",
+      "aufgabe": "Verbessere diesen Prompt: „Schreib mir einen Plan fürs Radfahren.“ Ergänze Rolle, Daten, Grenzen und Format. Erfundene Werte reichen.",
+      "musterantwort": "Rolle: Du bist Radtrainer für Freizeitfahrer.\nDaten: Ich fahre zurzeit zweimal pro Woche, zusammen etwa 60 km. Ziel ist eine Tour über 80 km in 8 Wochen.\nGrenzen: höchstens 3 Fahrten pro Woche, unter der Woche maximal 90 Minuten.\nFormat: Antworte nur mit JSON für 4 Wochen. Jede Fahrt hat die Felder tag, art, km und dauer_min.\n\nPrüfe deinen Prompt: Könnte ein fremder Mensch damit ohne Rückfrage loslegen? Dann ist er klar genug.",
+      "merksatz": "Rolle, Daten, Grenzen, Format: Was du nicht sagst, muss das Modell raten.",
+      "fragen": [
+        {
+          "frage": "Warum fordert Coach Björn den Plan als JSON an?",
+          "optionen": [
+            "Damit die App die Werte direkt einlesen kann",
+            "Damit der Plan sportlich besser wird",
+            "Weil Modelle nur JSON schreiben können"
+          ],
+          "antwortIndex": 0,
+          "erklaerung": "Feste Feldnamen machen die Antwort für die App lesbar. Über die Qualität des Inhalts sagt das Format nichts."
+        },
+        {
+          "frage": "Welcher Teil fehlt? „Du bist Lauftrainer. Ich laufe 24 km pro Woche. Antworte als Tabelle.“",
+          "optionen": [
+            "Die Rolle",
+            "Das Format",
+            "Die Grenzen"
+          ],
+          "antwortIndex": 2,
+          "erklaerung": "Rolle, Daten und Format sind da. Es fehlt, was nicht passieren darf, zum Beispiel die maximale Zahl der Einheiten."
+        },
+        {
+          "frage": "Du hast ein genaues Format verlangt. Was gilt für die Antwort?",
+          "optionen": [
+            "Sie ist damit garantiert richtig",
+            "Sie muss trotzdem geprüft werden",
+            "Sie braucht keine Daten mehr"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Ein Modell kann vom Format abweichen oder falsche Werte liefern. Prüfen bleibt Pflicht."
+        }
+      ]
+    },
+    {
+      "id": "ki-3",
+      "nummer": 3,
+      "titel": "Halluzinationen und Prüfung",
+      "projekt": "Coach Björn",
+      "dauerMin": 10,
+      "idee": "Ein Sprachmodell erzeugt Text, der wahrscheinlich passt. Es schlägt nicht automatisch nach, ob er stimmt. Klingt eine Antwort überzeugend, ist aber falsch oder erfunden, nennt man das Halluzination. Das kann auch bei guten Prompts passieren.\n\nVerlass dich deshalb nicht auf den Ton der Antwort, sondern baue eine Prüfung ein. Vieles kann normaler Code übernehmen, denn feste Regeln wendet er jedes Mal gleich an:\n\nForm: Ist das JSON lesbar, sind alle Pflichtfelder da?\nWerte: Gibt es das Datum, ist die Zahl sinnvoll?\nRegeln: Hält der Plan deine Grenzen ein?\n\nEin solcher Prüfschritt senkt das Risiko falscher Antworten, beseitigt es aber nicht. Ein Plan kann alle Regeln erfüllen und trotzdem nicht zu dir passen. Deshalb schaut am Ende ein Mensch darauf, bevor der Plan übernommen wird.",
+      "beispiel": "Coach Björn bekommt diesen Vorschlag:\n{ \"datum\": \"2027-02-30\", \"art\": \"Dauerlauf\", \"km\": 45 }\n\nDas JSON ist lesbar und sieht ordentlich aus. Die Prüfung findet trotzdem zwei Fehler: Den 30. Februar gibt es nicht. Und 45 km liegen weit über dem bisher längsten Lauf von 12 km.\n\nDie App importiert den Plan nicht. Sie zeigt beide Gründe an und fordert einen neuen Vorschlag an. Nach zwei Fehlversuchen hört sie auf und fragt dich.",
+      "aufgabe": "Schreibe 3 Prüfregeln auf, die Coach Björn vor dem Import eines Plans anwenden soll. Formuliere sie so, dass ein Programm klar Ja oder Nein sagen kann.",
+      "musterantwort": "1. Pflichtfelder: Jede Einheit hat datum, art und km oder dauer_min.\n2. Gültige Daten: Jedes Datum gibt es im Kalender, und es liegt im geplanten Zeitraum.\n3. Maximale Steigerung: Der Wochenumfang steigt höchstens um den Wert, den du vorher festgelegt hast.\n\nNicht prüfbar wäre „Der Plan ist sinnvoll“. Dafür braucht es dich. Die Grenzwerte sind hier Lernbeispiele, keine Trainingsempfehlung.",
+      "merksatz": "Prüfen senkt das Risiko, beseitigt es aber nicht. Das letzte Wort hat ein Mensch.",
+      "fragen": [
+        {
+          "frage": "Woran erkennst du eine Halluzination sicher?",
+          "optionen": [
+            "Am unsicheren Ton der Antwort",
+            "An Rechtschreibfehlern",
+            "Nur durch Prüfen an einer verlässlichen Quelle oder Regel"
+          ],
+          "antwortIndex": 2,
+          "erklaerung": "Falsche Antworten klingen oft genauso überzeugend wie richtige."
+        },
+        {
+          "frage": "Welche Regel kann ein Programm eindeutig prüfen?",
+          "optionen": [
+            "Höchstens 3 Einheiten pro Woche",
+            "Der Plan macht Spaß",
+            "Der Plan ist gut"
+          ],
+          "antwortIndex": 0,
+          "erklaerung": "Einheiten lassen sich zählen. „Gut“ und „Spaß“ sind nicht eindeutig messbar."
+        },
+        {
+          "frage": "Der Plan besteht alle Prüfregeln. Was heißt das?",
+          "optionen": [
+            "Er ist garantiert richtig",
+            "Er verletzt keine der geprüften Regeln",
+            "Niemand muss ihn mehr ansehen"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Die Prüfung findet nur, wonach du suchst. Andere Fehler können bleiben."
+        }
+      ]
+    },
+    {
+      "id": "ki-4",
+      "nummer": 4,
+      "titel": "RAG: eigenes Wissen nutzen",
+      "projekt": "FamilyFlow",
+      "dauerMin": 10,
+      "idee": "Ein Sprachmodell kennt deinen Vorrat nicht. Fragst du einfach „Was kochen wir heute?“, bekommst du irgendein Rezept, vielleicht mit Zutaten, die fehlen.\n\nHier hilft RAG. Das steht für Retrieval Augmented Generation, auf Deutsch etwa: Antworten mit vorher herausgesuchten Informationen. Es läuft in drei Schritten:\n\n1. Heraussuchen: Die App holt passende Daten aus deinen Quellen.\n2. Mitgeben: Sie schreibt diese Daten zusammen mit der Frage in den Prompt.\n3. Antworten: Das Modell formuliert seine Antwort auf Basis dieser Daten.\n\nDas Modell wird dabei nicht neu trainiert. Änderst du den Vorrat, nutzt schon die nächste Frage den neuen Stand.\n\nEntscheidend ist der erste Schritt. Sucht die App das Falsche heraus, hilft auch das beste Modell wenig. Für Tabellen wie Vorrat und Rezepte reicht oft eine SQL-Abfrage. Bei langen Texten sucht man eher nach ähnlicher Bedeutung.",
+      "beispiel": "Frage in FamilyFlow: „Was können wir heute Abend kochen?“\n\nDie App sucht vorher heraus:\nVorrat: Nudeln 1500 g, Hackfleisch 500 g, passierte Tomaten 4 Stück\nBald ablaufend: Milch, Joghurt\nRezepte für abends bis 45 Minuten: Nudeln Bolognese, Gemüsepfanne\n\nDazu kommt die Anweisung: „Schlage nur Rezepte aus dieser Liste vor. Nenne fehlende Zutaten. Wenn nichts passt, sag das.“\n\nSo bleibt der Vorschlag nah an euren echten Daten.",
+      "aufgabe": "Die Frage lautet: „Welches Mittagessen passt am Samstag?“ Lege fest, welche Daten FamilyFlow vorher heraussucht. Notiere auch, was du bewusst weglässt.",
+      "musterantwort": "Heraussuchen:\n– Rezepte mit der Mahlzeit „Mittag“ samt Zutaten und Dauer\n– Vorrat mit Mengen und Ablaufdatum\n– Termine am Samstag, damit die Kochzeit passt\n– Unverträglichkeiten oder Abneigungen, falls hinterlegt\n\nWeglassen:\n– Frühstücksrezepte und Vorräte, die in keinem Rezept vorkommen\n– Wartungstermine und Trainingsdaten\n– Namen und Einzelheiten aus Terminen, denn „12 bis 14 Uhr belegt“ genügt",
+      "merksatz": "Erst die passenden eigenen Daten heraussuchen, dann das Modell fragen.",
+      "fragen": [
+        {
+          "frage": "Was passiert bei RAG zuerst?",
+          "optionen": [
+            "Das Modell wird neu trainiert",
+            "Passende Daten werden herausgesucht",
+            "Die Antwort wird übersetzt"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Erst heraussuchen, dann mitgeben, dann antworten."
+        },
+        {
+          "frage": "Du trägst neue Nudeln in den Vorrat ein. Was ist nötig, damit die KI das berücksichtigt?",
+          "optionen": [
+            "Ein neues Modell",
+            "Ein langes Training",
+            "Nichts weiter, die nächste Suche findet den neuen Stand"
+          ],
+          "antwortIndex": 2,
+          "erklaerung": "Die Daten bleiben in deiner Tabelle und werden bei jeder Frage frisch herausgesucht."
+        },
+        {
+          "frage": "Die App sucht die falschen Rezepte heraus. Was ist die Folge?",
+          "optionen": [
+            "Die Antwort wird wahrscheinlich schlecht",
+            "Das Modell korrigiert das immer selbst",
+            "Es ändert sich nichts"
+          ],
+          "antwortIndex": 0,
+          "erklaerung": "Das Modell arbeitet mit dem, was es bekommt. Schlechte Auswahl führt meist zu schlechten Antworten."
+        }
+      ]
+    },
+    {
+      "id": "ki-5",
+      "nummer": 5,
+      "titel": "Schnittstellen und MCP",
+      "projekt": "FamilyFlow und Coach Björn",
+      "dauerMin": 10,
+      "idee": "Deine Daten liegen in verschiedenen Systemen. Damit Programme sie austauschen können, gibt es Schnittstellen, kurz APIs. Eine API legt fest, welche Anfragen ein System annimmt und wie es antwortet. Jede sieht etwas anders aus.\n\nSoll eine KI mehrere Systeme nutzen, müsste man jede Verbindung einzeln bauen. MCP vereinfacht das. Das Model Context Protocol ist ein offener Standard, mit dem KI-Anwendungen Werkzeuge und Datenquellen einheitlich ansprechen. Ein MCP-Server steht vor einem System und beschreibt, was dort möglich ist, zum Beispiel „Termine lesen“. Dahinter arbeitet meist weiter die normale API.\n\nMCP regelt aber nur die Verbindung. Was erlaubt ist, entscheidest du. Trenne dabei Lesen und Schreiben: Ein falsch gelesener Termin ist ärgerlich, ein falsch gelöschter ist weg. Gib deshalb nur die Rechte, die eine Aufgabe wirklich braucht.",
+      "beispiel": "So könnten eure Systeme zusammenspielen:\n\nGoogle Sheets liefert Trainingsdaten und Vorrat.\nTrello liefert Aufgaben und Einkaufslisten.\nGoogle Kalender liefert Termine.\n\nCoach Björn soll eine Laufeinheit einplanen. Er liest im Kalender, wann Zeit frei ist, und liest in Google Sheets den Umfang der letzten Woche. Schreiben darf er nur in einen eigenen Trainingskalender. Der Familienkalender bleibt für ihn auf Lesen gestellt.",
+      "aufgabe": "Ordne zu: Was liefern Google Sheets, Trello und Google Kalender für FamilyFlow? Schreibe hinter jedes System „nur lesen“ oder „lesen und schreiben“ und begründe kurz.",
+      "musterantwort": "Google Sheets: Vorrat und Rezepte. Nur lesen, damit eine falsche Antwort keine Mengen überschreibt.\nTrello: Einkaufsliste und Aufgaben. Lesen und schreiben, aber nur neue Karten auf der Einkaufsliste anlegen, nichts löschen.\nGoogle Kalender: Termine der Familie. Nur lesen, denn für Vorschläge genügt es zu wissen, wann Zeit ist.\n\nEine andere Aufteilung ist auch möglich. Wichtig ist, dass jedes Schreibrecht einen klaren Grund hat.",
+      "merksatz": "MCP verbindet, du entscheidest über die Rechte. Gib so wenige wie möglich.",
+      "fragen": [
+        {
+          "frage": "Was ist MCP?",
+          "optionen": [
+            "Ein offener Standard, der KI-Anwendungen mit Werkzeugen und Daten verbindet",
+            "Ein Sprachmodell von Google",
+            "Eine Datenbank für Termine"
+          ],
+          "antwortIndex": 0,
+          "erklaerung": "MCP steht für Model Context Protocol. Es beschreibt die Verbindung, nicht das Modell selbst."
+        },
+        {
+          "frage": "Ersetzt MCP die normalen APIs?",
+          "optionen": [
+            "Ja, APIs sind damit überflüssig",
+            "Ja, aber nur bei Trello",
+            "Nein, dahinter arbeitet meist weiter eine API"
+          ],
+          "antwortIndex": 2,
+          "erklaerung": "Ein MCP-Server übersetzt meist zwischen der KI-Anwendung und der vorhandenen API."
+        },
+        {
+          "frage": "FamilyFlow soll nur freie Zeiten finden. Welches Recht braucht es im Kalender?",
+          "optionen": [
+            "Lesen und löschen",
+            "Nur lesen",
+            "Alle Rechte, sicher ist sicher"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Für freie Zeiten genügt Lesen. Jedes weitere Recht wäre ein unnötiges Risiko."
+        }
+      ]
+    },
+    {
+      "id": "ki-6",
+      "nummer": 6,
+      "titel": "Agenten mit Freigabe",
+      "projekt": "FamilyFlow",
+      "dauerMin": 10,
+      "idee": "Bisher hat das Modell geantwortet, und du hast gehandelt. Ein Agent geht weiter: Er bekommt ein Ziel, wählt selbst den nächsten Schritt, nutzt Werkzeuge und sieht sich das Ergebnis an. Das wiederholt er, bis er fertig ist oder stoppen muss.\n\nDas Gegenstück ist ein fester Ablauf, auch Workflow genannt. Dort sind alle Schritte vorher festgelegt. Ist der Weg immer gleich, ist der feste Ablauf meist die bessere Wahl, weil er leichter zu prüfen ist.\n\nJe selbstständiger ein Agent arbeitet, desto wichtiger sind Freigaben. An diesen Stellen hält er an und wartet auf einen Menschen. Frage dich bei jedem Schritt: Lässt er sich leicht rückgängig machen? Kostet er Geld? Sehen andere das Ergebnis? Lesen und Vorbereiten darf meist automatisch laufen. Kaufen, Löschen und Senden brauchen ein Ja von dir.",
+      "beispiel": "FamilyFlow bereitet am Freitag die Einkaufsliste vor:\n\n1. Essensplan der Woche lesen: automatisch\n2. Zutaten mit dem Vorrat vergleichen: automatisch\n3. Entwurf der Liste erstellen: automatisch\n4. Liste in Trello eintragen: Freigabe\n5. Online bestellen: immer Freigabe\n\nDer Agent zeigt dir vor Schritt 4 die Liste. Du streichst die Möhren, weil noch welche da sind, und stimmst zu. Außerdem gilt eine Obergrenze: höchstens 10 Schritte, dann stoppt er und meldet sich.",
+      "aufgabe": "Ein Agent soll das Abendessen für Samstag organisieren: Rezepte lesen, Vorrat prüfen, Rezept vorschlagen, Termin eintragen, Gäste anschreiben, fehlende Zutaten bestellen. Bei welchen Schritten muss ein Mensch zustimmen und warum?",
+      "musterantwort": "Ohne Freigabe:\n– Rezepte lesen und Vorrat prüfen: Es wird nichts verändert.\n– Rezept vorschlagen: Es ist nur ein Vorschlag.\n\nMit Freigabe:\n– Termin eintragen: Andere sehen ihn, und er kann mit ihren Plänen kollidieren.\n– Gäste anschreiben: Eine gesendete Nachricht lässt sich kaum zurückholen.\n– Zutaten bestellen: Es kostet Geld.\n\nBeim Termin im eigenen Kalender kannst du auch anders entscheiden, weil er sich leicht löschen lässt.",
+      "merksatz": "Vorbereiten darf der Agent. Bei Geld, Löschen und Senden entscheidest du.",
+      "fragen": [
+        {
+          "frage": "Was unterscheidet einen Agenten von einem festen Ablauf?",
+          "optionen": [
+            "Er macht keine Fehler",
+            "Er wählt die nächsten Schritte selbst",
+            "Er braucht keine Daten"
+          ],
+          "antwortIndex": 1,
+          "erklaerung": "Beim festen Ablauf stehen alle Schritte vorher fest. Der Agent entscheidet unterwegs."
+        },
+        {
+          "frage": "Welcher Schritt braucht auf jeden Fall eine Freigabe?",
+          "optionen": [
+            "Den Vorrat lesen",
+            "Einen Entwurf erstellen",
+            "Lebensmittel online bestellen"
+          ],
+          "antwortIndex": 2,
+          "erklaerung": "Eine Bestellung kostet Geld und lässt sich nicht immer zurücknehmen."
+        },
+        {
+          "frage": "Warum bekommt der Agent eine Obergrenze für Schritte?",
+          "optionen": [
+            "Damit er bei Problemen nicht endlos weiterläuft",
+            "Damit er schneller tippt",
+            "Damit er keine Freigabe mehr braucht"
+          ],
+          "antwortIndex": 0,
+          "erklaerung": "Ein Agent kann sich verrennen. Die Obergrenze stoppt ihn, und du siehst nach."
+        }
+      ]
+    }
+  ]
+}

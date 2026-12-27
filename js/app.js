@@ -9,6 +9,7 @@ const DATA = {
   tipps: [],
   news: [],
   sqlLektionen: [],
+  kiLektionen: [],
   newsStand: ''
 };
 
@@ -38,10 +39,10 @@ async function ladeJson(pfad) {
 }
 
 async function loadData() {
-  const namen = ['weeks', 'anki', 'quiz', 'knowledge', 'achievements', 'settings', 'tipps', 'news', 'sql-lektionen'];
+  const namen = ['weeks', 'anki', 'quiz', 'knowledge', 'achievements', 'settings', 'tipps', 'news', 'sql-lektionen', 'ki-projekte'];
   const dateien = await Promise.all(namen.map(n => ladeJson(`data/${n}.json`)));
   if (dateien.every(d => d === null)) throw new Error('Keine Inhaltsdatei erreichbar');
-  const [weeks, anki, quiz, knowledge, achievements, einstellungen, tipps, news, sql] = dateien;
+  const [weeks, anki, quiz, knowledge, achievements, einstellungen, tipps, news, sql, ki] = dateien;
   const liste = (datei, feld) => (datei && Array.isArray(datei[feld])) ? datei[feld] : [];
 
   DATA.weeks = liste(weeks, 'weeks');
@@ -53,6 +54,7 @@ async function loadData() {
   DATA.tipps = liste(tipps, 'tipps');
   DATA.news = liste(news, 'news');
   DATA.sqlLektionen = liste(sql, 'lektionen');
+  DATA.kiLektionen = liste(ki, 'lektionen');
   DATA.newsStand = (news && news.stand) || '';
 
   settingsDefaults = einstellungen || {};
@@ -243,7 +245,7 @@ function router() {
 function zeigeSeite(view, path, id) {
   switch (path) {
     case 'sql': renderSql(view, id); break;
-    case 'ki': renderKi(view); break;
+    case 'ki': renderKi(view, id); break;
     case 'wiederholen': renderWiederholen(view); break;
     case 'lernplan': renderJahresplan(view); break;
     case 'woche': renderWochenansicht(view, id); break;

@@ -33,6 +33,7 @@ const APP_SHELL = [
   'data/settings.json',
   'data/tipps.json',
   'data/news.json',
+  'data/ki-projekte.json',
   'data/sql-lektionen.json',
   'data/sql-seed.sql',
   'data/sql-kontrolle.sql',
