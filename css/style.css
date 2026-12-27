@@ -321,7 +321,7 @@ p { margin: 0 0 8px; color: var(--text); }
 .quiz-erklaerung--sichtbar { color: var(--text); }
 
 /* ---------- Podcast ---------- */
-.player-controls { display: flex; gap: 8px; margin-bottom: 8px; }
+.player-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .kapitelliste { list-style: none; padding: 0; margin: 0; }
 .kapitelliste li { padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
 .kapitelliste__zeit { font-family: var(--font-mono); color: var(--accent); margin-right: 10px; }
@@ -381,7 +381,7 @@ p { margin: 0 0 8px; color: var(--text); }
 
 /* ---------- Startseite „Heute“ ---------- */
 .card--weiter { border-color: var(--accent); }
-.btn--gross { display: block; text-align: center; margin: 12px 0 0; padding: 14px 16px; font-size: 1.05rem; }
+.btn--gross { display: block; width: 100%; text-align: center; margin: 12px 0 0; padding: 14px 16px; font-size: 1.05rem; }
 .grid--stand { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .grid--stand .card { margin: 0; padding: 16px; }
 .grid--stand p:last-child { margin-bottom: 0; }
@@ -392,6 +392,8 @@ p { margin: 0 0 8px; color: var(--text); }
 .marke { background: var(--accent); color: #1a1204; font-weight: 600; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; }
 .veraltet { color: var(--danger); font-weight: 600; }
 .aufklappen summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--accent-text); }
+.aufklappen summary::before { content: '▸'; margin-right: 8px; }
+.aufklappen[open] > summary::before { content: '▾'; }
 .abschnitt { margin: 8px 0 12px; }
 
 /* ---------- Tippflächen und Eingaben ---------- */
@@ -405,6 +407,35 @@ input[type="text"], textarea, select { font-size: max(16px, 1rem); }
 select { min-height: 44px; background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); border-radius: 6px; padding: 0 10px; }
 .quiz-luecke-input { min-height: 44px; }
 :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* ---------- SQL-Bereich ---------- */
+code { font-family: var(--font-mono); font-size: 0.92em; }
+.sql-code { margin: 0 0 4px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sql-eingabe {
+  display: block; width: 100%; font-family: var(--font-mono); line-height: 1.5;
+  background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); border-radius: 6px; padding: 10px; resize: vertical;
+}
+.tippleiste { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.tippleiste__knopf, .aufgaben-wahl__knopf {
+  min-width: 44px; min-height: 44px; padding: 0 10px; font-family: var(--font-mono); font-size: 0.9rem;
+  background: var(--bg-panel-raised); color: var(--text); border: 1px solid var(--border-strong); border-radius: 6px;
+}
+.aufgaben-wahl { display: flex; gap: 8px; margin-bottom: 14px; }
+.aufgaben-wahl__knopf--aktiv { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+#sql-aufgabe { scroll-margin-top: 8px; }
+#aufgabe-titel:focus { outline: none; }
+.aufgabe__text { font-size: 1.05rem; }
+.sql-meldung { margin: 14px 0 8px; padding: 10px 12px; border: 1px solid var(--border-strong); border-left-width: 4px; border-radius: 6px; overflow-wrap: anywhere; }
+.sql-meldung--richtig { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+.sql-meldung--falsch { border-color: var(--danger); background: var(--danger-soft); }
+.hilfe { margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--border-strong); border-radius: 6px; }
+.hilfe p:last-child { margin-bottom: 0; }
+.ergebnis { overflow: auto; max-height: 360px; margin: 10px 0 6px; border: 1px solid var(--border); border-radius: 6px; }
+.ergebnis table { border-collapse: collapse; font-family: var(--font-mono); font-size: 0.82rem; }
+.ergebnis th, .ergebnis td { padding: 8px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--border); }
+.ergebnis th { position: sticky; top: 0; background: var(--bg-panel-raised); }
+.ergebnis .ergebnis__zahl { text-align: right; }
+.ergebnis__null { color: var(--text-secondary); font-style: italic; }
 
 /* ---------- Toast ---------- */
 .toast {

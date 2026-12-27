@@ -48,6 +48,10 @@ function zaehleBaustein(key) {
 }
 
 function naechsterSchritt() {
+  const lektion = (l) => l && { bereich: `SQL · Lektion ${esc(l.nummer)}`, titel: esc(l.titel), minuten: sqlMinuten(l), ziel: `#/sql/${esc(l.id)}` };
+  const angefangen = sqlAngefangeneLektion();
+  if (angefangen) return lektion(angefangen);
+
   const { faellig, neu } = kartenStand();
   if (faellig >= 15) {
     return { bereich: 'Wiederholen', titel: `${faellig} fällige Karten`, minuten: Math.ceil(faellig / 2), ziel: '#/wiederholen' };
@@ -58,14 +62,14 @@ function naechsterSchritt() {
     const w = offen(key);
     return w && { bereich: `${bereich} · Woche ${w.nummer}`, titel: titel(w.bausteine[key]), minuten: w.bausteine[key].minuten, ziel: `#/woche/${w.nummer}` };
   };
-  const sql = schritt('sql', 'SQL', b => b.thema);
+  const sql = lektion(DATA.sqlLektionen.find(l => !sqlLektionFertig(l)));
   const ki = schritt('theorie', 'KI', b => b.themen.join(', '));
   // Im Wechsel: Der Bereich mit weniger erledigten Schritten ist dran, bei Gleichstand SQL.
-  const sqlZuerst = zaehleBaustein('sql') <= zaehleBaustein('theorie');
+  const sqlZuerst = DATA.sqlLektionen.filter(sqlLektionFertig).length <= zaehleBaustein('theorie');
   const lernen = sqlZuerst ? (sql || ki) : (ki || sql);
   if (lernen) return lernen;
 
-  const projekt = schritt('familyflow', 'FamilyFlow', b => b.thema) || schritt('coachBjoern', 'Coach Björn', b => b.thema);
+  const projekt = schritt('sql', 'SQL', b => b.thema) || schritt('familyflow', 'FamilyFlow', b => b.thema) || schritt('coachBjoern', 'Coach Björn', b => b.thema);
   if (projekt) return projekt;
   if (faellig + neu > 0) {
     return { bereich: 'Wiederholen', titel: `${faellig + neu} Karten warten`, minuten: Math.ceil((faellig + neu) / 2), ziel: '#/wiederholen' };
@@ -93,14 +97,15 @@ function blockWeiter() {
 function blockStand() {
   const { faellig, neu } = kartenStand();
   const gesamt = DATA.weeks.length;
-  const sql = zaehleBaustein('sql'), ki = zaehleBaustein('theorie');
+  const aufgaben = sqlAufgaben();
+  const sql = sqlGeloest(aufgaben), ki = zaehleBaustein('theorie');
   const kachel = (titel, inhalt) => `<div class="card card--sheet"><p class="card__eyebrow">${titel}</p>${inhalt}</div>`;
   const zahl = (n, einheit) => `<p class="stat-number">${n} <span>${einheit}</span></p>`;
   return `
     <div class="grid grid--stand">
       ${kachel('Lernserie', zahl(progress.streakTage, progress.streakTage === 1 ? 'Tag' : 'Tage'))}
       ${kachel('Karten', zahl(faellig, 'fällig') + `<p class="card__meta">${neu} neu</p>`)}
-      ${kachel('SQL', masslinie(gesamt ? sql / gesamt * 100 : 0, `${sql}/${gesamt} Bausteine`))}
+      ${kachel('SQL', masslinie(aufgaben.length ? sql / aufgaben.length * 100 : 0, `${sql}/${aufgaben.length} Aufgaben`))}
       ${kachel('KI', masslinie(gesamt ? ki / gesamt * 100 : 0, `${ki}/${gesamt} Bausteine`))}
     </div>`;
 }

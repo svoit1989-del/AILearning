@@ -1,0 +1,321 @@
+{
+ "lektionen": [
+  {
+   "id": "sql-1",
+   "nummer": 1,
+   "titel": "SELECT: Daten ansehen",
+   "erklaerung": "Eine Datenbank besteht aus Tabellen, ähnlich wie Tabellenblätter. Mit SELECT nennst du die Spalten, mit FROM die Tabelle. Der Stern * steht für alle Spalten.",
+   "beispiel": "SELECT name, mahlzeit FROM rezepte;",
+   "aufgaben": [
+    {
+     "id": "1-1",
+     "text": "Zeige alle Spalten der Tabelle vorrat.",
+     "loesung": "SELECT * FROM vorrat;",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Der Stern steht für alle Spalten.",
+      "SELECT * FROM …"
+     ]
+    },
+    {
+     "id": "1-2",
+     "text": "Zeige nur Artikel und Lagerort aus vorrat, in dieser Reihenfolge.",
+     "loesung": "SELECT artikel, lagerort FROM vorrat;",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Mehrere Spalten trennst du mit einem Komma.",
+      "SELECT artikel, … FROM vorrat"
+     ]
+    },
+    {
+     "id": "1-3",
+     "text": "Zeige jeden Lagerort aus vorrat nur einmal.",
+     "loesung": "SELECT DISTINCT lagerort FROM vorrat;",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Es gibt ein Schlüsselwort, das doppelte Zeilen entfernt.",
+      "SELECT DISTINCT … FROM vorrat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sql-2",
+   "nummer": 2,
+   "titel": "WHERE: Zeilen filtern",
+   "erklaerung": "WHERE lässt nur Zeilen durch, die eine Bedingung erfüllen. Text steht in einfachen Anführungszeichen, Zahlen stehen ohne. Bedingungen verbindest du mit AND oder OR.",
+   "beispiel": "SELECT name FROM rezepte WHERE dauer_min < 30;",
+   "aufgaben": [
+    {
+     "id": "2-1",
+     "text": "Zeige alle Spalten der Vorräte, die im Kühlschrank liegen.",
+     "loesung": "SELECT * FROM vorrat WHERE lagerort = 'Kühlschrank';",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Filtere die Spalte lagerort.",
+      "… WHERE lagerort = 'Kühlschrank'"
+     ]
+    },
+    {
+     "id": "2-2",
+     "text": "Zeige Datum und Distanz aller Läufe über 8 km.",
+     "loesung": "SELECT datum, distanz_km FROM training WHERE sportart = 'Laufen' AND distanz_km > 8;",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Du brauchst zwei Bedingungen: Sportart und Distanz.",
+      "… WHERE sportart = 'Laufen' AND …"
+     ]
+    },
+    {
+     "id": "2-3",
+     "text": "Welche Artikel laufen vor dem 15.01.2027 ab? Zeige nur den Artikel.",
+     "loesung": "SELECT artikel FROM vorrat WHERE ablaufdatum < '2027-01-15';",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Das Datum steht als Text im Format JJJJ-MM-TT und lässt sich direkt vergleichen.",
+      "… WHERE ablaufdatum < '2027-01-15'"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sql-3",
+   "nummer": 3,
+   "titel": "ORDER BY und LIMIT: sortieren und begrenzen",
+   "erklaerung": "ORDER BY sortiert das Ergebnis, aufsteigend oder mit DESC absteigend. LIMIT begrenzt die Zahl der Zeilen. Ohne ORDER BY ist die Reihenfolge nicht garantiert.",
+   "beispiel": "SELECT name, dauer_min FROM rezepte ORDER BY dauer_min DESC;",
+   "aufgaben": [
+    {
+     "id": "3-1",
+     "text": "Zeige Artikel und Ablaufdatum aller Vorräte. Was zuerst abläuft, steht oben.",
+     "loesung": "SELECT artikel, ablaufdatum FROM vorrat ORDER BY ablaufdatum;",
+     "reihenfolgeWichtig": true,
+     "tipps": [
+      "Aufsteigend ist die Voreinstellung.",
+      "… ORDER BY ablaufdatum"
+     ]
+    },
+    {
+     "id": "3-2",
+     "text": "Zeige Datum und Distanz der drei längsten Läufe, den längsten zuerst.",
+     "loesung": "SELECT datum, distanz_km FROM training WHERE sportart = 'Laufen' ORDER BY distanz_km DESC LIMIT 3;",
+     "reihenfolgeWichtig": true,
+     "tipps": [
+      "Erst filtern, dann absteigend sortieren, dann begrenzen.",
+      "… WHERE sportart = 'Laufen' ORDER BY distanz_km DESC LIMIT …"
+     ]
+    },
+    {
+     "id": "3-3",
+     "text": "Welche zwei Artikel laufen als Nächstes ab? Zeige nur den Artikel, den dringendsten zuerst.",
+     "loesung": "SELECT artikel FROM vorrat ORDER BY ablaufdatum LIMIT 2;",
+     "reihenfolgeWichtig": true,
+     "tipps": [
+      "Du darfst nach einer Spalte sortieren, die du nicht anzeigst.",
+      "SELECT artikel FROM vorrat ORDER BY … LIMIT 2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sql-4",
+   "nummer": 4,
+   "titel": "COUNT, SUM, AVG: rechnen",
+   "erklaerung": "Aggregatfunktionen fassen viele Zeilen zu einem Wert zusammen: COUNT zählt, SUM addiert, AVG bildet den Durchschnitt, MIN und MAX finden die Grenzen. Leere Werte (NULL) werden dabei übersprungen, nur COUNT(*) zählt jede Zeile.",
+   "beispiel": "SELECT COUNT(*), AVG(dauer_min) FROM rezepte;",
+   "aufgaben": [
+    {
+     "id": "4-1",
+     "text": "Wie viele Trainings gibt es insgesamt?",
+     "loesung": "SELECT COUNT(*) FROM training;",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "COUNT(*) zählt alle Zeilen.",
+      "SELECT COUNT(*) FROM …"
+     ]
+    },
+    {
+     "id": "4-2",
+     "text": "Wie viele Kilometer bist du insgesamt gelaufen?",
+     "loesung": "SELECT SUM(distanz_km) FROM training WHERE sportart = 'Laufen';",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Addiere die Distanz und filtere vorher die Sportart.",
+      "SELECT SUM(…) FROM training WHERE …"
+     ]
+    },
+    {
+     "id": "4-3",
+     "text": "Zeige kürzeste und längste Trainingsdauer in Minuten, in dieser Reihenfolge.",
+     "loesung": "SELECT MIN(dauer_min), MAX(dauer_min) FROM training;",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Zwei Funktionen dürfen in einem SELECT stehen.",
+      "SELECT MIN(…), MAX(…) FROM training"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sql-5",
+   "nummer": 5,
+   "titel": "GROUP BY: Gruppen bilden",
+   "erklaerung": "GROUP BY bildet Gruppen und rechnet je Gruppe. WHERE filtert Zeilen vor dem Gruppieren, HAVING filtert die fertigen Gruppen.",
+   "beispiel": "SELECT mahlzeit, COUNT(*) FROM rezepte GROUP BY mahlzeit;",
+   "aufgaben": [
+    {
+     "id": "5-1",
+     "text": "Zeige je Sportart die Anzahl der Trainings.",
+     "loesung": "SELECT sportart, COUNT(*) FROM training GROUP BY sportart;",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Gruppiere nach der Sportart.",
+      "SELECT sportart, COUNT(*) … GROUP BY …"
+     ]
+    },
+    {
+     "id": "5-2",
+     "text": "Zeige je Lagerort die Anzahl der Artikel, die größte Anzahl zuerst.",
+     "loesung": "SELECT lagerort, COUNT(*) FROM vorrat GROUP BY lagerort ORDER BY COUNT(*) DESC;",
+     "reihenfolgeWichtig": true,
+     "tipps": [
+      "ORDER BY steht nach GROUP BY. Bei gleicher Anzahl ist die Reihenfolge egal.",
+      "… GROUP BY lagerort ORDER BY COUNT(*) DESC"
+     ],
+     "sortierSpalte": 1
+    },
+    {
+     "id": "5-3",
+     "text": "Bei welchen Sportarten liegt die durchschnittliche Dauer über 55 Minuten? Zeige Sportart und Durchschnitt.",
+     "loesung": "SELECT sportart, AVG(dauer_min) FROM training GROUP BY sportart HAVING AVG(dauer_min) > 55;",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Hier filterst du Gruppen, nicht Zeilen.",
+      "… GROUP BY sportart HAVING AVG(dauer_min) > 55"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sql-6",
+   "nummer": 6,
+   "titel": "JOIN: Tabellen verbinden",
+   "erklaerung": "JOIN verbindet Zeilen aus zwei Tabellen über eine gemeinsame Spalte. INNER JOIN (kurz JOIN) zeigt nur Treffer. LEFT JOIN behält alle Zeilen der linken Tabelle, fehlende Werte sind NULL.",
+   "beispiel": "SELECT r.name, z.artikel FROM rezepte r JOIN rezept_zutaten z ON z.rezept_id = r.id;",
+   "aufgaben": [
+    {
+     "id": "6-1",
+     "text": "Zeige Artikel und Menge der Zutaten für das Rezept 'Nudeln Bolognese'.",
+     "loesung": "SELECT z.artikel, z.menge FROM rezepte r JOIN rezept_zutaten z ON z.rezept_id = r.id WHERE r.name = 'Nudeln Bolognese';",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Verbinde rezepte.id mit rezept_zutaten.rezept_id.",
+      "… JOIN rezept_zutaten z ON z.rezept_id = r.id WHERE r.name = …"
+     ]
+    },
+    {
+     "id": "6-2",
+     "text": "Welche Zutaten fehlen ganz im Vorrat? Zeige nur den Artikel.",
+     "loesung": "SELECT z.artikel FROM rezept_zutaten z LEFT JOIN vorrat v ON v.artikel = z.artikel WHERE v.id IS NULL;",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Mit LEFT JOIN bleiben Zutaten ohne Treffer stehen. Ihre Vorratsspalten sind NULL.",
+      "… LEFT JOIN vorrat v ON v.artikel = z.artikel WHERE v.id IS NULL"
+     ]
+    },
+    {
+     "id": "6-3",
+     "text": "Baue eine kleine Einkaufsliste: Zeige Artikel und fehlende Menge für Zutaten, die im Vorrat sind, aber nicht reichen.",
+     "loesung": "SELECT z.artikel, z.menge - v.menge FROM rezept_zutaten z JOIN vorrat v ON v.artikel = z.artikel WHERE v.menge < z.menge;",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Du darfst Spalten voneinander abziehen und miteinander vergleichen.",
+      "SELECT z.artikel, z.menge - v.menge … WHERE v.menge < z.menge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sql-7",
+   "nummer": 7,
+   "titel": "INSERT, UPDATE, DELETE: Daten ändern",
+   "erklaerung": "INSERT fügt Zeilen hinzu, UPDATE ändert sie, DELETE löscht sie. Ohne WHERE treffen UPDATE und DELETE die ganze Tabelle. Hier kannst du gefahrlos üben: Vor jeder Ausführung wird die Datenbank zurückgesetzt.",
+   "beispiel": "UPDATE rezepte SET dauer_min = 35 WHERE id = 1;",
+   "aufgaben": [
+    {
+     "id": "7-1",
+     "text": "Trage ein neues Training ein: Datum 2026-12-28, Sportart Laufen, 40 Minuten, 6.5 km, Puls 139.",
+     "loesung": "INSERT INTO training (datum, sportart, dauer_min, distanz_km, puls) VALUES ('2026-12-28','Laufen',40,6.5,139);",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Die id kannst du weglassen, sie wird automatisch vergeben.",
+      "INSERT INTO training (datum, …) VALUES ('2026-12-28', …)"
+     ],
+     "pruefabfrage": "SELECT datum, sportart, dauer_min, distanz_km, puls FROM training"
+    },
+    {
+     "id": "7-2",
+     "text": "Du hast 500 g Nudeln verbraucht. Verringere die Menge im Vorrat.",
+     "loesung": "UPDATE vorrat SET menge = menge - 500 WHERE artikel = 'Nudeln';",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Du kannst mit dem alten Wert rechnen: menge = menge - …",
+      "UPDATE vorrat SET menge = … WHERE artikel = 'Nudeln'"
+     ],
+     "pruefabfrage": "SELECT * FROM vorrat"
+    },
+    {
+     "id": "7-3",
+     "text": "Lösche alle Vorräte, die vor dem 06.01.2027 ablaufen.",
+     "loesung": "DELETE FROM vorrat WHERE ablaufdatum < '2027-01-06';",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Prüfe die Bedingung zuerst gedanklich mit einem SELECT.",
+      "DELETE FROM vorrat WHERE …"
+     ],
+     "pruefabfrage": "SELECT * FROM vorrat"
+    }
+   ]
+  },
+  {
+   "id": "sql-8",
+   "nummer": 8,
+   "titel": "Abschlussprojekt: echte Fragen beantworten",
+   "erklaerung": "Jetzt kombinierst du alles. Reihenfolge der Bausteine: SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.",
+   "beispiel": "SELECT sportart, SUM(dauer_min) FROM training WHERE puls < 145 GROUP BY sportart;",
+   "aufgaben": [
+    {
+     "id": "8-1",
+     "text": "Coach Björn: Zeige je Sportart mit Distanz die gesamten Kilometer, die größte Summe zuerst. Trainings ohne Distanz sollen fehlen.",
+     "loesung": "SELECT sportart, SUM(distanz_km) FROM training WHERE distanz_km IS NOT NULL GROUP BY sportart ORDER BY SUM(distanz_km) DESC;",
+     "reihenfolgeWichtig": true,
+     "tipps": [
+      "Leere Werte prüfst du mit IS NOT NULL.",
+      "… WHERE distanz_km IS NOT NULL GROUP BY … ORDER BY …"
+     ],
+     "sortierSpalte": 1
+    },
+    {
+     "id": "8-2",
+     "text": "Coach Björn: Zeige Datum und Pace (Minuten pro Kilometer) aller Läufe, den schnellsten zuerst.",
+     "loesung": "SELECT datum, dauer_min / distanz_km FROM training WHERE sportart = 'Laufen' ORDER BY dauer_min / distanz_km;",
+     "reihenfolgeWichtig": true,
+     "tipps": [
+      "Pace ist Dauer geteilt durch Distanz. Schnell heißt kleiner Wert.",
+      "SELECT datum, dauer_min / distanz_km … ORDER BY …"
+     ]
+    },
+    {
+     "id": "8-3",
+     "text": "FamilyFlow: Welche Rezepte kannst du komplett aus dem Vorrat kochen? Zeige nur den Namen. Rezepte ohne hinterlegte Zutaten zählen nicht.",
+     "loesung": "SELECT r.name FROM rezepte r JOIN rezept_zutaten z ON z.rezept_id = r.id LEFT JOIN vorrat v ON v.artikel = z.artikel AND v.menge >= z.menge GROUP BY r.id, r.name HAVING COUNT(*) = COUNT(v.id);",
+     "reihenfolgeWichtig": false,
+     "tipps": [
+      "Vergleiche je Rezept die Zahl aller Zutaten mit der Zahl der ausreichend vorhandenen.",
+      "… LEFT JOIN vorrat v ON v.artikel = z.artikel AND v.menge >= z.menge GROUP BY … HAVING COUNT(*) = COUNT(v.id)"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -8,6 +8,7 @@ const DATA = {
   knowledgeKnoten: [],
   tipps: [],
   news: [],
+  sqlLektionen: [],
   newsStand: ''
 };
 
@@ -37,10 +38,10 @@ async function ladeJson(pfad) {
 }
 
 async function loadData() {
-  const namen = ['weeks', 'anki', 'quiz', 'knowledge', 'achievements', 'settings', 'tipps', 'news'];
+  const namen = ['weeks', 'anki', 'quiz', 'knowledge', 'achievements', 'settings', 'tipps', 'news', 'sql-lektionen'];
   const dateien = await Promise.all(namen.map(n => ladeJson(`data/${n}.json`)));
   if (dateien.every(d => d === null)) throw new Error('Keine Inhaltsdatei erreichbar');
-  const [weeks, anki, quiz, knowledge, achievements, einstellungen, tipps, news] = dateien;
+  const [weeks, anki, quiz, knowledge, achievements, einstellungen, tipps, news, sql] = dateien;
   const liste = (datei, feld) => (datei && Array.isArray(datei[feld])) ? datei[feld] : [];
 
   DATA.weeks = liste(weeks, 'weeks');
@@ -51,6 +52,7 @@ async function loadData() {
   DATA.achievements = liste(achievements, 'achievements');
   DATA.tipps = liste(tipps, 'tipps');
   DATA.news = liste(news, 'news');
+  DATA.sqlLektionen = liste(sql, 'lektionen');
   DATA.newsStand = (news && news.stand) || '';
 
   settingsDefaults = einstellungen || {};
@@ -214,6 +216,7 @@ function masslinie(prozent, label) {
 
 // ---------- Router ----------
 function router() {
+  podcastStopp(); // Vorlesen endet beim Verlassen der Folge
   const hash = location.hash.replace('#/', '') || 'dashboard';
   const [path, ...rest] = hash.split('/');
   if (path === 'coach') { location.replace('#/dashboard'); return; }
@@ -239,7 +242,7 @@ function router() {
 
 function zeigeSeite(view, path, id) {
   switch (path) {
-    case 'sql': renderSql(view); break;
+    case 'sql': renderSql(view, id); break;
     case 'ki': renderKi(view); break;
     case 'wiederholen': renderWiederholen(view); break;
     case 'lernplan': renderJahresplan(view); break;

@@ -14,6 +14,7 @@ const APP_SHELL = [
   'js/week.js',
   'js/anki.js',
   'js/quiz.js',
+  'js/sql-engine.js',
   'js/sql.js',
   'js/ki.js',
   'js/wiederholen.js',
@@ -32,6 +33,11 @@ const APP_SHELL = [
   'data/settings.json',
   'data/tipps.json',
   'data/news.json',
+  'data/sql-lektionen.json',
+  'data/sql-seed.sql',
+  'data/sql-kontrolle.sql',
+  'vendor/sql-wasm.js',
+  'vendor/sql-wasm.wasm',
   'icons/icon-192.png',
   'icons/icon-512.png'
 ];

@@ -1,5 +1,78 @@
 // podcast.js — Podcast-Skripte inkl. Vorlese-Funktion (Web Speech API, keine externe Bibliothek)
-let speechUtterance = null;
+// Vorgelesen wird Satz für Satz: Viele Browser brechen lange Texte ab, und
+// Pause/Weiter der Schnittstelle ist auf Handys unzuverlässig. Pause merkt sich
+// deshalb den Satz und startet dort neu.
+const podcastPlayer = { saetze: [], index: 0, laeuft: false, lauf: 0, aeusserung: null, waechter: null, anzeige: () => {} };
+
+function podcastSaetze(text) {
+  const teile = [];
+  let teil = '';
+  text.split(/\s+/).filter(Boolean).forEach(wort => {
+    teil += (teil ? ' ' : '') + wort;
+    const satzende = teil.length >= 60 && /[^.\s]{3,}[.!?:]["“”)]*$/.test(wort);
+    const zuLang = teil.length >= 180 || (teil.length >= 130 && /[,;–]$/.test(wort));
+    if (satzende || zuLang) { teile.push(teil); teil = ''; }
+  });
+  if (teil) teile.push(teil);
+  return teile;
+}
+
+function deutscheStimme() {
+  const stimmen = window.speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang));
+  return stimmen.find(v => v.localService) || stimmen[0] || null;
+}
+
+function podcastSprich() {
+  const p = podcastPlayer, synth = window.speechSynthesis, lauf = p.lauf;
+  clearTimeout(p.waechter);
+  if (p.index >= p.saetze.length) {
+    p.laeuft = false;
+    p.index = 0;
+    p.anzeige('Fertig vorgelesen.');
+    return;
+  }
+  const a = new SpeechSynthesisUtterance(p.saetze[p.index]);
+  p.aeusserung = a; // Referenz halten, sonst fehlt in manchen Browsern das Ende-Ereignis
+  a.lang = 'de-DE';
+  const stimme = deutscheStimme();
+  if (stimme) a.voice = stimme;
+  const gueltig = () => p.laeuft && p.lauf === lauf;
+  a.onstart = () => { if (gueltig()) { clearTimeout(p.waechter); p.anzeige(`Liest vor: Abschnitt ${p.index + 1} von ${p.saetze.length}`); } };
+  a.onend = () => { if (gueltig()) { p.index++; podcastSprich(); } };
+  a.onerror = (e) => { if (gueltig()) podcastFehler(e.error); };
+  p.waechter = setTimeout(() => { if (gueltig()) podcastFehler('kein Start'); }, 6000);
+  synth.speak(a);
+}
+
+function podcastFehler(grund) {
+  podcastPause();
+  console.warn('Sprachausgabe:', grund);
+  podcastPlayer.anzeige(`Das Vorlesen startet nicht (${grund}). Prüfe die Medienlautstärke und ob in den Handy-Einstellungen unter „Sprachausgabe“ eine deutsche Stimme installiert ist. Den Text kannst du unten lesen.`);
+}
+
+function podcastStart() {
+  const p = podcastPlayer, synth = window.speechSynthesis;
+  if (p.laeuft) return;
+  if (synth.speaking || synth.pending) synth.cancel();
+  if (synth.paused) synth.resume(); // sonst bleibt nach einer alten Pause alles stumm
+  p.laeuft = true;
+  p.lauf++;
+  p.anzeige('Vorlesen startet …');
+  podcastSprich();
+}
+
+function podcastPause() {
+  const p = podcastPlayer;
+  clearTimeout(p.waechter);
+  p.laeuft = false;
+  p.lauf++;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function podcastStopp() {
+  if (podcastPlayer.laeuft) podcastPause();
+  podcastPlayer.index = 0;
+}
 
 function renderPodcastUebersicht(view, wocheNr) {
   if (wocheNr) return renderPodcastPlayer(view, wocheNr);
@@ -38,7 +111,7 @@ function renderPodcastPlayer(view, wocheNr) {
         <button class="btn" id="btn-pause">⏸ Pause</button>
         <button class="btn" id="btn-stop">⏹ Stopp</button>
       </div>
-      <p class="card__meta" id="tts-hinweis"></p>
+      <p class="card__meta" id="tts-hinweis" role="status"></p>
     </section>
 
     <section class="card card--sheet">
@@ -60,26 +133,23 @@ function renderPodcastPlayer(view, wocheNr) {
   `;
 
   const hinweis = document.getElementById('tts-hinweis');
+  const [play, pause, stopp] = ['btn-play', 'btn-pause', 'btn-stop'].map(id => document.getElementById(id));
   if (!('speechSynthesis' in window)) {
-    hinweis.textContent = 'Dein Browser unterstützt keine Sprachausgabe – lies das Skript einfach direkt.';
-    document.getElementById('btn-play').disabled = true;
-    document.getElementById('btn-pause').disabled = true;
-    document.getElementById('btn-stop').disabled = true;
+    hinweis.textContent = 'Dein Browser unterstützt keine Sprachausgabe. Lies den Text einfach unten.';
+    [play, pause, stopp].forEach(b => { b.disabled = true; });
+  } else {
+    podcastStopp();
+    podcastPlayer.saetze = podcastSaetze(w.podcast.skript);
+    podcastPlayer.anzeige = (text) => { hinweis.textContent = text; };
+    window.speechSynthesis.getVoices(); // stößt das Laden der Stimmen an
+    play.addEventListener('click', podcastStart);
+    pause.addEventListener('click', () => {
+      if (!podcastPlayer.laeuft) return;
+      podcastPause();
+      hinweis.textContent = `Pause bei Abschnitt ${podcastPlayer.index + 1} von ${podcastPlayer.saetze.length}. „Vorlesen“ macht hier weiter.`;
+    });
+    stopp.addEventListener('click', () => { podcastStopp(); hinweis.textContent = 'Gestoppt.'; });
   }
-
-  document.getElementById('btn-play').addEventListener('click', () => {
-    if (window.speechSynthesis.paused && speechUtterance) {
-      window.speechSynthesis.resume();
-      return;
-    }
-    window.speechSynthesis.cancel();
-    speechUtterance = new SpeechSynthesisUtterance(w.podcast.skript);
-    speechUtterance.lang = 'de-DE';
-    speechUtterance.rate = 1;
-    window.speechSynthesis.speak(speechUtterance);
-  });
-  document.getElementById('btn-pause').addEventListener('click', () => window.speechSynthesis.pause());
-  document.getElementById('btn-stop').addEventListener('click', () => window.speechSynthesis.cancel());
 
   document.getElementById('chk-gehoert').addEventListener('change', (e) => {
     progress.podcastGehoert[w.nummer] = e.target.checked;

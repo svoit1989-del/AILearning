@@ -21,7 +21,11 @@
         "sql": {
           "minuten": 60,
           "thema": "SELECT – Grundlagen",
-          "aufgabe": "Schreibe fünf SELECT-Abfragen auf Papier oder in einem Online-SQL-Editor, die einzelne Spalten aus einer gedachten Trainings- oder Familientabelle auswählen."
+          "aufgabe": "Mach Lektion 1. Frage danach im freien Üben drei Spalten der Tabelle training ab, die dich interessieren.",
+          "uebung": [
+            "sql-1",
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -86,7 +90,11 @@
         "sql": {
           "minuten": 60,
           "thema": "WHERE – Datensätze filtern",
-          "aufgabe": "Formuliere drei WHERE-Bedingungen, mit denen du z. B. nur Läufe über 10 km oder nur Aufgaben mit Status 'offen' herausfiltern würdest."
+          "aufgabe": "Mach Lektion 2. Finde danach im freien Üben alle Läufe über 10 km.",
+          "uebung": [
+            "sql-2",
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -146,7 +154,11 @@
         "sql": {
           "minuten": 60,
           "thema": "ORDER BY & Wiederholung",
-          "aufgabe": "Kombiniere SELECT, WHERE und ORDER BY zu einer vollständigen Abfrage, z. B. 'zeige alle Läufe über 10 km, sortiert nach Datum absteigend'."
+          "aufgabe": "Mach Lektion 3. Zeige danach im freien Üben alle Läufe über 8 km, den neuesten zuerst.",
+          "uebung": [
+            "sql-3",
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -210,7 +222,11 @@
         "sql": {
           "minuten": 60,
           "thema": "Monatsrückblick: SELECT, WHERE, ORDER BY",
-          "aufgabe": "Schreibe eine eigene, vollständige Abfrage auf Basis der Coach-Björn-Daten, die alle drei Konzepte aus Monat 1 kombiniert."
+          "aufgabe": "Wiederhole Lektion 3, diesmal ohne Tipps. Schreibe danach im freien Üben eine eigene Abfrage auf die Tabelle training mit SELECT, WHERE und ORDER BY.",
+          "uebung": [
+            "sql-3",
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -270,7 +286,10 @@
         "sql": {
           "minuten": 60,
           "thema": "JOIN – Grundlagen",
-          "aufgabe": "Übe den Unterschied zwischen INNER JOIN und LEFT JOIN an einem Beispiel mit zwei gedachten Tabellen: Training und Athlet."
+          "aufgabe": "Mach Lektion 6. Achte auf den Unterschied: JOIN zeigt nur Treffer, LEFT JOIN behält alle Zeilen der linken Tabelle.",
+          "uebung": [
+            "sql-6"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -331,7 +350,12 @@
         "sql": {
           "minuten": 60,
           "thema": "GROUP BY – Aggregation",
-          "aufgabe": "Formuliere eine Abfrage, die die Anzahl der Läufe pro Woche zählt (GROUP BY Woche, COUNT)."
+          "aufgabe": "Mach Lektion 4 und Lektion 5. Zähle danach im freien Üben die Rezepte je Mahlzeit.",
+          "uebung": [
+            "sql-4",
+            "sql-5",
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -395,7 +419,11 @@
         "sql": {
           "minuten": 60,
           "thema": "JOIN + GROUP BY kombiniert",
-          "aufgabe": "Schreibe eine Abfrage, die pro Athlet die durchschnittliche Pace über alle Läufe berechnet (JOIN Athlet–Training, GROUP BY Athlet, AVG)."
+          "aufgabe": "Wiederhole Lektion 6. Verbinde danach im freien Üben rezepte und rezept_zutaten und zähle mit GROUP BY die Zutaten je Rezept.",
+          "uebung": [
+            "sql-6",
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -405,7 +433,7 @@
         "coachBjoern": {
           "minuten": 60,
           "thema": "Erste SQL-Query entwerfen",
-          "aufgabe": "Schreibe auf Papier eine erste SQL-Abfrage, die zu deinem in Woche 6 entworfenen Coach-Björn-Datenmodell passen würde."
+          "aufgabe": "Schreibe im freien Üben (SQL) eine erste Abfrage auf die Tabelle training, die zu deinem in Woche 6 entworfenen Coach-Björn-Datenmodell passen würde."
         }
       },
       "podcast": {
@@ -455,7 +483,10 @@
         "sql": {
           "minuten": 60,
           "thema": "Wiederholung Monat 2 & eigene Query",
-          "aufgabe": "Schreibe eine eigene Query für das FamilyFlow-Datenmodell, die JOIN und GROUP BY kombiniert, z. B. 'Anzahl offener Aufgaben pro Familienmitglied'."
+          "aufgabe": "Mach das Abschlussprojekt in Lektion 8. Es kombiniert JOIN und GROUP BY mit Fragen aus FamilyFlow und Coach Björn.",
+          "uebung": [
+            "sql-8"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -515,7 +546,10 @@
         "sql": {
           "minuten": 60,
           "thema": "CASE – bedingte Logik",
-          "aufgabe": "Formuliere eine Abfrage mit CASE WHEN, die Läufe nach Distanz in 'kurz', 'mittel', 'lang' einteilt."
+          "aufgabe": "Teile im freien Üben die Läufe aus der Tabelle training mit CASE WHEN nach Distanz in 'kurz', 'mittel' und 'lang' ein.",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -567,7 +601,10 @@
         "sql": {
           "minuten": 60,
           "thema": "UNION – Ergebnisse zusammenführen",
-          "aufgabe": "Kombiniere zwei gedachte Abfragen (Läufe und Krafttraining) mit UNION zu einer gemeinsamen Aktivitätsliste."
+          "aufgabe": "Führe im freien Üben zwei Abfragen auf training mit UNION zu einer Liste zusammen: eine für Laufen, eine für Kraft.",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -616,7 +653,10 @@
         "sql": {
           "minuten": 60,
           "thema": "CASE & UNION kombiniert",
-          "aufgabe": "Schreibe eine Abfrage, die Läufe und Krafttrainings zu einer Liste zusammenführt und jeweils mit CASE eine Kategorie ergänzt."
+          "aufgabe": "Führe im freien Üben Läufe und Krafttrainings mit UNION zusammen und ergänze mit CASE je Zeile eine Kategorie nach Dauer.",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -667,7 +707,10 @@
         "sql": {
           "minuten": 60,
           "thema": "Monatsrückblick CASE/UNION",
-          "aufgabe": "Schreibe eine eigene Abfrage, die CASE und UNION kombiniert, auf Basis deiner echten Coach-Björn-Daten."
+          "aufgabe": "Schreibe im freien Üben eine eigene Abfrage mit CASE und UNION, zum Beispiel eine gemeinsame Liste aus Vorräten und Wartungen, die bald fällig sind.",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -717,7 +760,10 @@
         "sql": {
           "minuten": 60,
           "thema": "CTE – erste Schritte",
-          "aufgabe": "Schreibe eine einfache CTE (WITH ... AS), die zunächst die letzten 10 Läufe filtert und darauf aufbauend eine zweite Abfrage macht."
+          "aufgabe": "Schreibe im freien Üben eine CTE (WITH ... AS), die zuerst die letzten 3 Läufe auswählt. Berechne darauf die durchschnittliche Distanz.",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -769,7 +815,10 @@
         "sql": {
           "minuten": 60,
           "thema": "CTE vertiefen",
-          "aufgabe": "Erweitere die CTE aus Woche 13 um eine zweite CTE, die daraus einen Durchschnittswert berechnet."
+          "aufgabe": "Erweitere deine CTE aus Woche 13 im freien Üben um eine zweite CTE: Die erste wählt die Läufe aus, die zweite berechnet den Durchschnitt. Zeige alle Läufe, die darüber liegen.",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -818,7 +867,10 @@
         "sql": {
           "minuten": 60,
           "thema": "CTE Praxis",
-          "aufgabe": "Schreibe eine CTE, die zunächst pro Woche die Gesamtkilometer berechnet, und darauf aufbauend den Wochen-Durchschnitt über das letzte Quartal."
+          "aufgabe": "Berechne im freien Üben mit einer CTE die Kilometer je Woche, zum Beispiel mit strftime('%W', datum). Bilde darauf den Durchschnitt aller Wochen.",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -869,7 +921,10 @@
         "sql": {
           "minuten": 60,
           "thema": "Monatsrückblick CTE",
-          "aufgabe": "Schreibe eine eigene CTE-Abfrage auf Basis deiner echten Coach-Björn-Daten, die dir bisher gefehlt hat."
+          "aufgabe": "Schreibe im freien Üben eine eigene CTE-Abfrage, die eine Frage zu Vorrat und Rezepten in zwei Schritten beantwortet.",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -919,7 +974,10 @@
         "sql": {
           "minuten": 60,
           "thema": "Window Functions – Einstieg",
-          "aufgabe": "Lies dich in ROW_NUMBER() und PARTITION BY ein und formuliere in eigenen Worten, wofür du es bei Coach Björn nutzen würdest."
+          "aufgabe": "Nummeriere im freien Üben die Trainings mit ROW_NUMBER() OVER (ORDER BY datum). Ergänze dann PARTITION BY sportart und vergleiche die Ergebnisse.",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -968,7 +1026,10 @@
         "sql": {
           "minuten": 60,
           "thema": "Window Functions vertiefen",
-          "aufgabe": "Schreibe eine Abfrage mit ROW_NUMBER() OVER (PARTITION BY Monat ORDER BY Pace), um den schnellsten Lauf pro Monat zu markieren."
+          "aufgabe": "Markiere im freien Üben das längste Training je Sportart mit ROW_NUMBER() OVER (PARTITION BY sportart ORDER BY dauer_min DESC).",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -1018,7 +1079,10 @@
         "sql": {
           "minuten": 60,
           "thema": "Window Functions Praxis",
-          "aufgabe": "Schreibe eine Abfrage, die pro Athlet den persönlichen Rekord (schnellste Pace) markiert, mit ROW_NUMBER() OVER (PARTITION BY Athlet ORDER BY Pace)."
+          "aufgabe": "Vergib im freien Üben mit RANK() OVER (ORDER BY dauer_min / distanz_km) einen Rang für jeden Lauf. Rang 1 ist der schnellste.",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -1070,7 +1134,10 @@
         "sql": {
           "minuten": 60,
           "thema": "Monatsrückblick Window Functions",
-          "aufgabe": "Schreibe eine eigene Window-Function-Abfrage, die eine für dich neue Frage zu deinen Trainingsdaten beantwortet."
+          "aufgabe": "Schreibe im freien Üben eine eigene Window-Function-Abfrage, zum Beispiel laufend aufsummierte Kilometer mit SUM(distanz_km) OVER (ORDER BY datum).",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -1118,7 +1185,10 @@
         "sql": {
           "minuten": 60,
           "thema": "Komplexe Analyse bauen",
-          "aufgabe": "Baue eine vollständige Abfrage, die JOIN, eine CTE und eine Window Function kombiniert, um den schnellsten Lauf pro Monat je Athlet zu ermitteln."
+          "aufgabe": "Kombiniere im freien Üben JOIN, CTE und Window Function: Finde je Rezept die Zutat, von der im Vorrat am meisten fehlt.",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -1170,7 +1240,10 @@
         "sql": {
           "minuten": 60,
           "thema": "Review-Woche",
-          "aufgabe": "Wiederhole eine Abfrage aus den letzten sechs Monaten, die dir noch unsicher vorkam, und löse sie ohne Hilfe neu."
+          "aufgabe": "Wähle eine Lektion, die dir noch unsicher vorkam, und löse ihre Aufgaben im freien Üben ohne Tipps neu.",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -1219,7 +1292,10 @@
         "sql": {
           "minuten": 60,
           "thema": "Abschluss-Query",
-          "aufgabe": "Baue eine Abfrage, die Trainingskonsistenz, Formindex und Erholungsindex in einer einzigen Übersicht zusammenführt."
+          "aufgabe": "Baue im freien Üben eine Übersicht je Sportart in einer einzigen Abfrage: Anzahl der Trainings, gesamte Dauer, gesamte Kilometer und durchschnittlicher Puls.",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,
@@ -1268,7 +1344,10 @@
         "sql": {
           "minuten": 60,
           "thema": "Große Abschlussfrage",
-          "aufgabe": "Formuliere eine SQL-Abfrage, die du dir vor sechs Monaten nicht zugetraut hättest – und löse sie."
+          "aufgabe": "Beantworte im freien Üben eine Frage, die du dir vor sechs Monaten nicht zugetraut hättest, zum Beispiel: Welche Rezepte kannst du kochen, bevor ihre Zutaten ablaufen?",
+          "uebung": [
+            "frei"
+          ]
         },
         "familyflow": {
           "minuten": 120,

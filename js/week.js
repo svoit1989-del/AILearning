@@ -50,6 +50,10 @@ function renderWochenansicht(view, nummer) {
       </label>
       <p class="baustein__thema">${data.thema || (data.themen || []).join(', ')}</p>
       <p class="baustein__aufgabe">${data.aufgabe || data.zusammenfassung}</p>
+      ${(data.uebung || []).map(id => {
+        const l = DATA.sqlLektionen.find(x => x.id === id);
+        return `<a href="#/sql/${esc(id)}" class="btn">${l ? `Lektion ${esc(l.nummer)} öffnen` : 'Freies Üben öffnen'} →</a>`;
+      }).join('')}
     </div>`;
 
   view.innerHTML = `
