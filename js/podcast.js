@@ -84,6 +84,6 @@ function renderPodcastPlayer(view, wocheNr) {
   document.getElementById('chk-gehoert').addEventListener('change', (e) => {
     progress.podcastGehoert[w.nummer] = e.target.checked;
     saveProgress(progress);
-    if (e.target.checked) addXP(5);
+    if (e.target.checked) addXPEinmal(`podcast:${w.nummer}`, 5);
   });
 }

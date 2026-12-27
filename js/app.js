@@ -6,53 +6,70 @@ const DATA = {
   achievements: [],
   knowledgeBereiche: [],
   knowledgeKnoten: [],
-  coachZitate: []
+  tipps: [],
+  news: [],
+  newsStand: ''
 };
 
 let progress = defaultProgress();
 let settings = {};
+let settingsDefaults = {};
 
+// Hauptmenü. „unter“ nennt die Routen, bei denen der Menüpunkt markiert bleibt.
 const ROUTES = [
-  { path: 'dashboard', label: 'Dashboard', icon: '🏠' },
-  { path: 'lernplan', label: 'Lernplan', icon: '📅' },
-  { path: 'anki', label: 'Anki', icon: '🧠' },
-  { path: 'quiz', label: 'Übungen', icon: '💻' },
-  { path: 'podcast', label: 'Podcast', icon: '🎧' },
-  { path: 'fortschritt', label: 'Fortschritt', icon: '📈' },
-  { path: 'wissensbaum', label: 'Wissensbaum', icon: '🌳' },
-  { path: 'erfolge', label: 'Erfolge', icon: '🏆' },
-  { path: 'coach', label: 'Coach', icon: '🤖' },
-  { path: 'einstellungen', label: 'Einstellungen', icon: '⚙' }
+  { path: 'dashboard', label: 'Heute', icon: '🏠', unter: [] },
+  { path: 'sql', label: 'SQL', icon: '💻', unter: [] },
+  { path: 'ki', label: 'KI', icon: '🤖', unter: ['lernplan', 'woche', 'podcast'] },
+  { path: 'wiederholen', label: 'Wiederholen', icon: '🧠', unter: ['anki', 'quiz'] },
+  { path: 'fortschritt', label: 'Fortschritt', icon: '📈', unter: ['wissensbaum', 'erfolge'] }
 ];
 
+// Eine fehlende oder defekte Datei liefert null und legt nicht die ganze App lahm.
+async function ladeJson(pfad) {
+  try {
+    const r = await fetch(pfad);
+    if (!r.ok) throw new Error(`Status ${r.status}`);
+    return await r.json();
+  } catch (e) {
+    console.warn(`${pfad} konnte nicht geladen werden:`, e.message);
+    return null;
+  }
+}
+
 async function loadData() {
-  const [weeks, anki, quiz, coach, knowledge, achievements, settingsDefaults] = await Promise.all([
-    fetch('data/weeks.json').then(r => r.json()),
-    fetch('data/anki.json').then(r => r.json()),
-    fetch('data/quiz.json').then(r => r.json()),
-    fetch('data/coach.json').then(r => r.json()),
-    fetch('data/knowledge.json').then(r => r.json()),
-    fetch('data/achievements.json').then(r => r.json()),
-    fetch('data/settings.json').then(r => r.json())
-  ]);
-  DATA.weeks = weeks.weeks;
-  DATA.decks = anki.decks;
-  DATA.quizzes = quiz.quizzes;
-  DATA.coachZitate = coach.zitate;
-  DATA.knowledgeBereiche = knowledge.bereiche;
-  DATA.knowledgeKnoten = knowledge.knoten;
-  DATA.achievements = achievements.achievements;
+  const namen = ['weeks', 'anki', 'quiz', 'knowledge', 'achievements', 'settings', 'tipps', 'news'];
+  const dateien = await Promise.all(namen.map(n => ladeJson(`data/${n}.json`)));
+  if (dateien.every(d => d === null)) throw new Error('Keine Inhaltsdatei erreichbar');
+  const [weeks, anki, quiz, knowledge, achievements, einstellungen, tipps, news] = dateien;
+  const liste = (datei, feld) => (datei && Array.isArray(datei[feld])) ? datei[feld] : [];
 
+  DATA.weeks = liste(weeks, 'weeks');
+  DATA.decks = liste(anki, 'decks');
+  DATA.quizzes = liste(quiz, 'quizzes');
+  DATA.knowledgeBereiche = liste(knowledge, 'bereiche');
+  DATA.knowledgeKnoten = liste(knowledge, 'knoten');
+  DATA.achievements = liste(achievements, 'achievements');
+  DATA.tipps = liste(tipps, 'tipps');
+  DATA.news = liste(news, 'news');
+  DATA.newsStand = (news && news.stand) || '';
+
+  settingsDefaults = einstellungen || {};
   settings = loadSettings(settingsDefaults);
-  progress = loadProgress();
+  setzeFortschritt(loadProgress());
+}
 
-  // Wochen-Status aus Progress übernehmen (falls schon gespeichert), sonst Default aus JSON
+// Übernimmt einen Spielstand (Laden, Import, Reset) und ergänzt fehlende Wochen.
+function setzeFortschritt(p) {
+  progress = p;
   DATA.weeks.forEach(w => {
-    if (!(w.nummer in progress.wocheStatus)) {
-      progress.wocheStatus[w.nummer] = w.status || 'offen';
-    }
+    if (!(w.nummer in progress.wocheStatus)) progress.wocheStatus[w.nummer] = w.status || 'offen';
   });
   saveProgress(progress);
+}
+
+// Text sicher in HTML einsetzen
+function esc(wert) {
+  return String(wert ?? '').replace(/[&<>"']/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z]));
 }
 
 // ---------- Helper: Wochen/Decks/Quizze finden ----------
@@ -66,6 +83,7 @@ function getQuiz(id) {
   return DATA.quizzes.find(q => q.id === id);
 }
 function currentWeekNumber() {
+  if (!DATA.weeks.length) return null;
   const offen = DATA.weeks.find(w => progress.wocheStatus[w.nummer] !== 'abgeschlossen');
   return offen ? offen.nummer : DATA.weeks[DATA.weeks.length - 1].nummer;
 }
@@ -76,6 +94,14 @@ function addXP(amount) {
   registerAktivitaet();
   saveProgress(progress);
   checkAchievements();
+}
+
+// Punkte für einen Abschluss gibt es nur beim ersten Mal. Gelernt zählt trotzdem.
+function addXPEinmal(schluessel, punkte) {
+  const neu = !progress.xpVergeben[schluessel];
+  if (neu) progress.xpVergeben[schluessel] = true;
+  addXP(neu ? punkte : 0);
+  return neu;
 }
 
 function registerAktivitaet() {
@@ -91,6 +117,12 @@ function registerAktivitaet() {
     progress.streakTage = 1;
   }
   progress.letzterAktivTag = heute;
+}
+
+// Fällig sind nur Karten, die schon einmal gelernt wurden. Neue Karten zählen extra.
+function kartenStand() {
+  return DATA.decks.map(deckStats).reduce(
+    (s, d) => ({ faellig: s.faellig + d.faellig, neu: s.neu + d.neu }), { faellig: 0, neu: 0 });
 }
 
 function countKarten() {
@@ -184,37 +216,76 @@ function masslinie(prozent, label) {
 function router() {
   const hash = location.hash.replace('#/', '') || 'dashboard';
   const [path, ...rest] = hash.split('/');
+  if (path === 'coach') { location.replace('#/dashboard'); return; }
+
   renderNav(path);
+  renderKopfleiste(path, rest[0]);
   const view = document.getElementById('view');
   view.innerHTML = '';
   view.classList.remove('view--enter');
 
-  switch (path) {
-    case 'dashboard': renderDashboard(view); break;
-    case 'lernplan': renderJahresplan(view); break;
-    case 'woche': renderWochenansicht(view, rest[0]); break;
-    case 'anki': renderAnkiUebersicht(view, rest[0]); break;
-    case 'quiz': renderQuiz(view, rest[0]); break;
-    case 'podcast': renderPodcastUebersicht(view, rest[0]); break;
-    case 'fortschritt': renderFortschritt(view); break;
-    case 'wissensbaum': renderWissensbaum(view); break;
-    case 'erfolge': renderErfolge(view); break;
-    case 'coach': renderCoach(view); break;
-    case 'einstellungen': renderEinstellungen(view); break;
-    default: renderDashboard(view);
+  try {
+    zeigeSeite(view, path, rest[0]);
+  } catch (e) {
+    console.error(e);
+    view.innerHTML = `<div class="card card--sheet card--error">
+      <h2>Diese Seite lässt sich gerade nicht anzeigen</h2>
+      <p>Wahrscheinlich fehlt eine Inhaltsdatei. Die anderen Bereiche funktionieren weiter.</p>
+    </div>`;
   }
   requestAnimationFrame(() => view.classList.add('view--enter'));
   window.scrollTo(0, 0);
 }
 
-function renderNav(activePath) {
+function zeigeSeite(view, path, id) {
+  switch (path) {
+    case 'sql': renderSql(view); break;
+    case 'ki': renderKi(view); break;
+    case 'wiederholen': renderWiederholen(view); break;
+    case 'lernplan': renderJahresplan(view); break;
+    case 'woche': renderWochenansicht(view, id); break;
+    case 'anki': renderAnkiUebersicht(view, id); break;
+    case 'quiz': renderQuiz(view, id); break;
+    case 'podcast': renderPodcastUebersicht(view, id); break;
+    case 'fortschritt': renderFortschritt(view); break;
+    case 'wissensbaum': renderWissensbaum(view); break;
+    case 'erfolge': renderErfolge(view); break;
+    case 'einstellungen': renderEinstellungen(view); break;
+    default: renderDashboard(view);
+  }
+}
+
+function hauptmenuPfad(path) {
+  const treffer = ROUTES.find(r => r.path === path || r.unter.includes(path));
+  return treffer ? treffer.path : (path === 'einstellungen' ? null : 'dashboard');
+}
+
+function renderNav(path) {
+  const aktiv = hauptmenuPfad(path);
   const items = ROUTES.map(r => `
-    <a href="#/${r.path}" class="nav__item ${activePath === r.path ? 'nav__item--active' : ''}">
-      <span class="nav__icon">${r.icon}</span>
+    <a href="#/${r.path}" class="nav__item ${aktiv === r.path ? 'nav__item--active' : ''}" ${aktiv === r.path ? 'aria-current="page"' : ''}>
+      <span class="nav__icon" aria-hidden="true">${r.icon}</span>
       <span class="nav__label">${r.label}</span>
     </a>`).join('');
   document.getElementById('sidebar-nav').innerHTML = items;
   document.getElementById('tab-nav').innerHTML = items;
+}
+
+// Ziel des Zurück-Links: null auf den fünf Hauptseiten
+function zurueckZiel(path, id) {
+  if (path === 'einstellungen') return { path: 'dashboard', label: 'Heute' };
+  if (path === 'podcast' && getWeek(id)) return { path: `woche/${Number(id)}`, label: `Woche ${Number(id)}` };
+  const eltern = ROUTES.find(r => r.unter.includes(path) || (id && r.path === path && path !== 'dashboard'));
+  return eltern ? { path: eltern.path, label: eltern.label } : null;
+}
+
+function renderKopfleiste(path, id) {
+  const ziel = zurueckZiel(path, id);
+  document.getElementById('zurueck').innerHTML = ziel
+    ? `<a href="#/${ziel.path}" class="zurueck">← ${ziel.label}</a>` : '';
+  const zahnrad = document.getElementById('zahnrad');
+  if (path === 'einstellungen') zahnrad.setAttribute('aria-current', 'page');
+  else zahnrad.removeAttribute('aria-current');
 }
 
 // ---------- Init ----------
@@ -226,7 +297,7 @@ async function init() {
       <h2>Daten konnten nicht geladen werden</h2>
       <p>Wenn du diese Seite lokal per Doppelklick geöffnet hast, blockiert der Browser das Nachladen der JSON-Dateien.
       Starte stattdessen einen kleinen lokalen Server oder öffne die Seite über GitHub Pages.</p>
-      <p class="card__meta">Technischer Hinweis: ${e.message}</p>
+      <p class="card__meta">Technischer Hinweis: ${esc(e.message)}</p>
     </div>`;
     console.error(e);
     return;

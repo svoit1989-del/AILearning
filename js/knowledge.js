@@ -39,7 +39,7 @@ function renderWissensbaum(view) {
         progress.wissenGelernt = progress.wissenGelernt.filter(x => x !== id);
       } else {
         progress.wissenGelernt.push(id);
-        addXP(8);
+        addXPEinmal(`wissen:${id}`, 8);
       }
       saveProgress(progress);
       checkAchievements();

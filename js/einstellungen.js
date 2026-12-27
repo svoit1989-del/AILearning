@@ -16,7 +16,7 @@ function renderEinstellungen(view) {
     <section class="card card--sheet">
       <p class="card__eyebrow">Darstellung</p>
       <label class="settings-row">
-        <span>Dark Mode</span>
+        <span>Dunkelmodus</span>
         <input type="checkbox" id="chk-darkmode" ${settings.darkMode ? 'checked' : ''}/>
       </label>
       <div class="settings-row">
@@ -100,21 +100,21 @@ function renderEinstellungen(view) {
     reader.onload = () => {
       try {
         const daten = JSON.parse(reader.result);
-        if (daten.progress) { progress = daten.progress; saveProgress(progress); }
-        if (daten.settings) { settings = daten.settings; saveSettings(settings); }
+        if (!daten.progress && !daten.settings) throw new Error('kein Spielstand');
+        if (daten.progress) setzeFortschritt(mitStandardwerten(daten.progress));
+        if (daten.settings) { settings = einstellungenMitStandardwerten(daten.settings, settingsDefaults); saveSettings(settings); }
         applyTheme();
         showToast('✓ Fortschritt importiert');
         router();
       } catch (err) {
-        showToast('✗ Datei konnte nicht gelesen werden');
+        showToast('✗ Die Datei enthält keinen lesbaren Spielstand');
       }
     };
     reader.readAsText(file);
   });
   document.getElementById('btn-reset').addEventListener('click', () => {
     if (!confirm('Wirklich den gesamten Fortschritt zurücksetzen? Das kann nicht rückgängig gemacht werden.')) return;
-    progress = defaultProgress();
-    saveProgress(progress);
+    setzeFortschritt(mitStandardwerten(null));
     showToast('Fortschritt zurückgesetzt');
     location.hash = '#/dashboard';
     router();

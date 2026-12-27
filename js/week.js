@@ -1,25 +1,28 @@
 // week.js — Jahresplan (52/24-Wochen-Übersicht) und Wochendetailansicht
 function renderJahresplan(view) {
-  const monate = [...new Set(DATA.weeks.map(w => w.monat))];
   view.innerHTML = `
     <header class="page-head">
       <p class="page-head__eyebrow">JAHRESPLAN</p>
       <h1>Lernplan · ${DATA.weeks.length} Wochen</h1>
-      <p class="page-head__sub">Drei Säulen pro Woche: Theorie, SQL, FamilyFlow und Coach Björn – 6 Stunden gesamt.</p>
+      <p class="page-head__sub">Vier Bausteine pro Woche: Theorie, SQL, FamilyFlow und Coach Björn – 6 Stunden gesamt.</p>
     </header>
-    ${monate.map(m => `
+    ${wochenListe()}`;
+}
+
+function wochenListe() {
+  const monate = [...new Set(DATA.weeks.map(w => w.monat))];
+  return monate.map(m => `
       <section class="monat-block">
         <h2 class="monat-block__title">Monat ${m}</h2>
         <div class="grid grid--wochen">
           ${DATA.weeks.filter(w => w.monat === m).map(w => wochenKarte(w)).join('')}
         </div>
       </section>
-    `).join('')}
-  `;
+    `).join('');
 }
 
 function wochenKarte(w) {
-  const status = progress.wocheStatus[w.nummer] || 'offen';
+  const status = esc(progress.wocheStatus[w.nummer] || 'offen');
   const statusLabel = { offen: 'Offen', inArbeit: 'In Arbeit', abgeschlossen: 'Abgeschlossen' }[status];
   const b = progress.erledigteBausteine[w.nummer] || {};
   const fertig = ['theorie', 'sql', 'familyflow', 'coachBjoern'].filter(k => b[k]).length;
@@ -37,7 +40,7 @@ function renderWochenansicht(view, nummer) {
   if (!w) { view.innerHTML = `<p>Woche nicht gefunden.</p>`; return; }
   const b = progress.erledigteBausteine[w.nummer] || {};
   const reflexion = progress.reflexionen[w.nummer] || '';
-  const status = progress.wocheStatus[w.nummer] || 'offen';
+  const status = esc(progress.wocheStatus[w.nummer] || 'offen');
 
   const bausteinKarte = (key, label, farbe, data) => `
     <div class="card card--sheet baustein baustein--${key}">
@@ -70,7 +73,7 @@ function renderWochenansicht(view, nummer) {
         <p class="card__meta">${w.podcast.dauerMinuten} min · ${w.podcast.kapitel.length} Kapitel</p>
       </a>
       <a href="#/anki/${w.ankiDeckIds[0] || DATA.decks[0].id}" class="card card--sheet card--link">
-        <p class="card__eyebrow">🧠 Anki</p>
+        <p class="card__eyebrow">🧠 Karteikarten</p>
         <h3>${w.neueKarten} neue Karten</h3>
         <p class="card__meta">Decks: ${w.ankiDeckIds.map(id => getDeck(id) ? getDeck(id).name : id).join(', ') || 'Wiederholung'}</p>
       </a>
@@ -84,7 +87,7 @@ function renderWochenansicht(view, nummer) {
     <section class="card card--sheet">
       <p class="card__eyebrow">Reflexionsfrage</p>
       <p class="reflexion__frage">${w.reflexionsfrage}</p>
-      <textarea id="reflexion-text" class="reflexion__input" rows="3" placeholder="Deine Notizen …">${reflexion}</textarea>
+      <textarea id="reflexion-text" class="reflexion__input" rows="3" placeholder="Deine Notizen …">${esc(reflexion)}</textarea>
     </section>
 
     <section class="week-actions">
@@ -103,7 +106,7 @@ function renderWochenansicht(view, nummer) {
   document.getElementById('reflexion-text').addEventListener('change', (e) => {
     progress.reflexionen[w.nummer] = e.target.value;
     saveProgress(progress);
-    addXP(2);
+    if (e.target.value.trim()) addXPEinmal(`reflexion:${w.nummer}`, 2);
   });
   document.getElementById('btn-abschliessen').addEventListener('click', () => {
     progress.wocheStatus[w.nummer] = 'abgeschlossen';
@@ -112,7 +115,7 @@ function renderWochenansicht(view, nummer) {
       progress.erledigteBausteine[w.nummer][k] = true;
     });
     saveProgress(progress);
-    addXP(50);
+    addXPEinmal(`woche:${w.nummer}`, 50);
     checkAchievements();
     renderWochenansicht(view, nummer);
   });

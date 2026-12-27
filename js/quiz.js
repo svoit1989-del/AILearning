@@ -8,16 +8,7 @@ function renderQuiz(view, quizId) {
         <p class="page-head__eyebrow">ÜBUNGEN</p>
         <h1>Alle Quizze</h1>
       </header>
-      <div class="grid grid--wochen">
-        ${DATA.quizzes.map(q => {
-          const erg = progress.quizErgebnisse[q.id];
-          return `<a href="#/quiz/${q.id}" class="card card--sheet card--woche">
-            <p class="card__eyebrow">${q.id.toUpperCase()}</p>
-            <h3 class="card__title">${q.titel}</h3>
-            <p class="card__meta">${erg ? `Letztes Ergebnis: ${erg.richtig}/${erg.gesamt}` : 'Noch nicht bearbeitet'}</p>
-          </a>`;
-        }).join('')}
-      </div>`;
+      ${quizListe()}`;
     return;
   }
 
@@ -27,14 +18,28 @@ function renderQuiz(view, quizId) {
       <header class="page-head">
         <p class="page-head__eyebrow">ÜBUNGEN</p>
         <h1>Noch kein Quiz für diese Woche</h1>
-        <p class="page-head__sub">Für diese Woche wurde noch kein Quiz hinterlegt. Es kann jederzeit über data/quiz.json ergänzt werden.</p>
+        <p class="page-head__sub">Für diese Woche wurde noch kein Quiz hinterlegt.</p>
       </header>
-      <a href="#/quiz" class="btn btn--accent">← Zurück zu allen Quizzen</a>`;
+      <a href="#/wiederholen" class="btn btn--accent">← Zurück zu allen Quizzen</a>`;
     return;
   }
 
   quizAntworten = {};
   drawQuiz(view, quiz);
+}
+
+function quizListe() {
+  return `
+    <div class="grid grid--wochen">
+      ${DATA.quizzes.map(q => {
+        const erg = progress.quizErgebnisse[q.id];
+        return `<a href="#/quiz/${q.id}" class="card card--sheet card--woche">
+          <p class="card__eyebrow">${q.id.replace('-', ' ')}</p>
+          <h3 class="card__title">${q.titel}</h3>
+          <p class="card__meta">${erg ? `Letztes Ergebnis: ${esc(erg.richtig)}/${esc(erg.gesamt)}` : 'Noch nicht bearbeitet'}</p>
+        </a>`;
+      }).join('')}
+    </div>`;
 }
 
 function drawQuiz(view, quiz) {
@@ -72,7 +77,7 @@ function quizFrageHtml(f, i) {
   if (f.typ === 'multiple-choice') {
     return `
       <div class="card card--sheet quiz-frage">
-        <p class="card__eyebrow">Frage ${i + 1} · Multiple Choice</p>
+        <p class="card__eyebrow">Frage ${i + 1} · Auswahl</p>
         <p class="quiz-frage__text">${f.frage}</p>
         <div class="quiz-optionen">
           ${f.optionen.map((o, idx) => `<button type="button" class="option" data-frage="${i}" data-option="${idx}">${o}</button>`).join('')}
@@ -94,6 +99,8 @@ function quizFrageHtml(f, i) {
 
 function auswerten(view, quiz) {
   let richtig = 0;
+  // Punkte gibt es je Frage einmal. Vor dem Umbau gelöste Quizze sind schon belohnt.
+  const schonBelohnt = progress.xpVergeben[`quiz:${quiz.id}`];
   quiz.fragen.forEach((f, i) => {
     const erklDiv = document.getElementById(`erklaerung-${i}`);
     let istRichtig = false;
@@ -111,15 +118,16 @@ function auswerten(view, quiz) {
       document.getElementById(`luecke-${i}`).disabled = true;
       document.getElementById(`luecke-${i}`).classList.add(istRichtig ? 'option--richtig' : 'option--falsch');
     }
-    if (istRichtig) richtig++;
+    if (istRichtig) {
+      richtig++;
+      if (!schonBelohnt) addXPEinmal(`quiz:${quiz.id}:${f.id || i}`, 5);
+    }
     erklDiv.textContent = (istRichtig ? '✓ Richtig. ' : '✗ ') + f.erklaerung;
     erklDiv.classList.add('quiz-erklaerung--sichtbar');
   });
 
   progress.quizErgebnisse[quiz.id] = { richtig, gesamt: quiz.fragen.length, datum: todayISO() };
-  saveProgress(progress);
-  addXP(richtig * 5);
-  checkAchievements();
+  addXP(0); // zählt als Lerntag, speichert und prüft Erfolge
 
   document.getElementById('quiz-ergebnis').innerHTML = `
     <div class="card card--sheet">

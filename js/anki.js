@@ -24,10 +24,16 @@ function renderAnkiUebersicht(view, deckId) {
 
   view.innerHTML = `
     <header class="page-head">
-      <p class="page-head__eyebrow">ANKI</p>
-      <h1>Deine 5 Decks</h1>
+      <p class="page-head__eyebrow">KARTEIKARTEN</p>
+      <h1>Deine ${DATA.decks.length} Decks</h1>
       <p class="page-head__sub">10–20 Karten am Tag reichen völlig – ideal für kurze Wartezeiten.</p>
     </header>
+    ${deckListe()}
+  `;
+}
+
+function deckListe() {
+  return `
     <div class="grid grid--decks">
       ${DATA.decks.map(d => {
         const s = deckStats(d);
@@ -40,8 +46,7 @@ function renderAnkiUebersicht(view, deckId) {
           </div>
         </a>`;
       }).join('')}
-    </div>
-  `;
+    </div>`;
 }
 
 let reviewQueue = [];
@@ -63,7 +68,7 @@ function renderAnkiReview(view, deckId) {
         <h1>Alles gelernt für heute 🎉</h1>
         <p class="page-head__sub">Keine fälligen Karten in diesem Deck. Schau morgen wieder vorbei.</p>
       </header>
-      <a href="#/anki" class="btn btn--accent">← Zurück zu den Decks</a>`;
+      <a href="#/wiederholen" class="btn btn--accent">← Zurück zu den Decks</a>`;
     return;
   }
   drawReviewCard(view, deck);
@@ -77,7 +82,7 @@ function drawReviewCard(view, deck) {
         <h1>Runde abgeschlossen 🎉</h1>
         <p class="page-head__sub">Du hast alle fälligen Karten in diesem Deck wiederholt.</p>
       </header>
-      <a href="#/anki" class="btn btn--accent">← Zurück zu den Decks</a>`;
+      <a href="#/wiederholen" class="btn btn--accent">← Zurück zu den Decks</a>`;
     return;
   }
   const karte = reviewQueue[reviewIndex];

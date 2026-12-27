@@ -60,5 +60,16 @@ function renderFortschritt(view) {
           </div>`).join('')}
       </div>
     </section>
+
+    <section class="grid grid--two">
+      <a href="#/wissensbaum" class="card card--sheet card--link">
+        <p class="card__eyebrow">🌳 Wissensbaum</p>
+        <h3>${progress.wissenGelernt.length}/${DATA.knowledgeKnoten.length} Konzepte gelernt</h3>
+      </a>
+      <a href="#/erfolge" class="card card--sheet card--link">
+        <p class="card__eyebrow">🏆 Erfolge</p>
+        <h3>${progress.unlockedAchievements.length}/${DATA.achievements.length} freigeschaltet</h3>
+      </a>
+    </section>
   `;
 }
