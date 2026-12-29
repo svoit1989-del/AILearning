@@ -441,6 +441,8 @@ code { font-family: var(--font-mono); font-size: 0.92em; }
 #ki-fragen { scroll-margin-top: 8px; }
 .option[aria-disabled="true"] { cursor: default; }
 
+.settings-row select { max-width: 100%; min-width: 0; }
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
